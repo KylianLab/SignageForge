@@ -5,7 +5,7 @@
 
 ## À boucler maintenant
 
-- [ ] Pousser les trois commits locaux sur `main` :
+- [x] Pousser les trois commits locaux sur `main` :
   - `c034120` redesign du tableau de bord, onglets par écran et par groupe
   - `9b17960` style type back-office, tableau des écrans, semaine type
   - `404d192` aperçu en direct des widgets
