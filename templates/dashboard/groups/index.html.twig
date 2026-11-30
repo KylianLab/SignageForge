@@ -6,7 +6,7 @@
 
 {% block content %}
     <h1 class="mb-1">{{ 'Groups'|trans }}</h1>
-    <p class="mb-6 max-w-2xl text-sm text-gray-600">
+    <p class="mb-6 max-w-2xl text-sm text-muted">
         {{ 'Screens in a group show the same content: the group\'s playlist and schedule.'|trans }}
     </p>
 
@@ -23,8 +23,8 @@
             <a href="{{ path('app_groups_edit', {id: group.id}) }}" class="card flex items-center gap-4 p-4 hover:border-brand">
                 {{ tv.thumb_playlist(group.playlist) }}
                 <div class="min-w-0 flex-1">
-                    <h2 class="truncate text-lg leading-tight font-semibold">{{ group.name }}</h2>
-                    <div class="text-xs text-gray-600">
+                    <h2 class="truncate font-semibold">{{ group.name }}</h2>
+                    <div class="text-xs text-muted">
                         {{ '%count% screen|%count% screens'|trans({'%count%': group.screens|length}) }}
                         · {{ group.playlist ? group.playlist.name : 'no playlist'|trans }}
                         {% if group.scheduleRules|length %}· {{ '%count% schedule rule|%count% schedule rules'|trans({'%count%': group.scheduleRules|length}) }}{% endif %}
@@ -32,7 +32,7 @@
                 </div>
             </a>
         {% else %}
-            <p class="text-gray-600 sm:col-span-2">{{ 'No groups yet.'|trans }} {{ 'Create one to show the same content on several screens.'|trans }}</p>
+            <p class="text-muted sm:col-span-2">{{ 'No groups yet.'|trans }} {{ 'Create one to show the same content on several screens.'|trans }}</p>
         {% endfor %}
     </div>
 {% endblock %}

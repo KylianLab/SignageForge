@@ -13,8 +13,8 @@
             <input type="hidden" name="_token" value="{{ csrf_token('media-upload') }}">
             <label class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-line bg-white p-8 text-center hover:border-brand">
                 {{ ui.icon('upload', 'h-6 w-6 text-brand') }}
-                <span class="font-sign text-lg font-semibold" data-upload-target="label">{{ 'Upload images / videos'|trans }}</span>
-                <span class="text-xs text-gray-600">{{ 'Click to choose files · up to %size% each'|trans({'%size%': max_upload}) }}</span>
+                <span class="text-base font-semibold" data-upload-target="label">{{ 'Upload images / videos'|trans }}</span>
+                <span class="text-xs text-muted">{{ 'Click to choose files · up to %size% each'|trans({'%size%': max_upload}) }}</span>
                 <input type="file" name="files[]" accept="image/*,video/*" multiple class="sr-only"
                        data-action="upload#submit">
                 <noscript><button class="btn-primary mt-2">{{ 'Upload'|trans }}</button></noscript>
@@ -23,7 +23,7 @@
 
         <form method="post" action="{{ path('app_media_url') }}" class="card flex flex-col gap-2 p-4">
             <input type="hidden" name="_token" value="{{ csrf_token('media-url') }}">
-            <span class="font-sign flex items-center gap-2 text-lg font-semibold">{{ ui.icon('link', 'h-4 w-4 text-brand') }} {{ 'Add a web page'|trans }}</span>
+            <span class="flex items-center gap-2 text-base font-semibold">{{ ui.icon('link', 'h-4 w-4 text-brand') }} {{ 'Add a web page'|trans }}</span>
             <input name="url" type="url" required placeholder="https://example.com/dashboard" class="input" aria-label="{{ 'Web page address'|trans }}">
             <div class="flex gap-2">
                 <input name="name" maxlength="120" placeholder="{{ 'Name (optional)'|trans }}" class="input" aria-label="{{ 'Name'|trans }}">
@@ -34,10 +34,15 @@
     </div>
     {% endif %}
 
+    <div data-controller="filter">
+    {% if media|length > 8 %}
+        <input type="search" class="input mb-4 max-w-xs" placeholder="{{ 'Search the library'|trans }}" aria-label="{{ 'Search the library'|trans }}"
+               data-filter-target="input" data-action="input->filter#apply">
+    {% endif %}
     <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {% for item in media %}
-            <div class="card overflow-hidden">
-                <div class="relative flex aspect-video items-center justify-center bg-ink text-white/70">
+            <div class="card overflow-hidden" data-filter-row>
+                <div class="relative flex aspect-video items-center justify-center bg-gray-100 text-gray-400">
                     {% if item.type.value == 'IMAGE' %}
                         <img src="{{ path('app_media_file', {id: item.id}) }}" alt="{{ item.name }}" loading="lazy" class="h-full w-full object-cover">
                     {% elseif item.type.value == 'VIDEO' %}
@@ -48,7 +53,13 @@
                     <span class="plate absolute top-1.5 left-1.5 bg-white/90 text-ink">{{ item.type.label|trans }}</span>
                 </div>
                 <div class="flex items-center justify-between gap-2 p-2 pl-3">
-                    <span class="truncate text-sm" title="{{ item.type.value == 'URL' ? item.storageKey : item.name }}">{{ item.name }}</span>
+                    <span class="min-w-0">
+                        <span class="block truncate font-medium" title="{{ item.type.value == 'URL' ? item.storageKey : item.name }}">{{ item.name }}</span>
+                        <span class="block text-xs text-muted">
+                            {% set used = usage[item.id ~ '']|default(0) %}
+                            {{ used ? '%count% playlist|%count% playlists'|trans({'%count%': used}) : 'Not in any playlist'|trans }}
+                        </span>
+                    </span>
                     {% if is_granted('ROLE_EDITOR') %}
                     <form method="post" action="{{ path('app_media_delete', {id: item.id}) }}"
                           data-turbo-confirm="{{ 'Delete %name%? It will also leave every playlist.'|trans({'%name%': item.name}) }}">
@@ -61,7 +72,9 @@
                 </div>
             </div>
         {% else %}
-            <p class="col-span-full text-gray-600">{{ 'No media yet. Upload images or videos, or add a web page.'|trans }}</p>
+            <p class="col-span-full text-muted">{{ 'No media yet. Upload images or videos, or add a web page.'|trans }}</p>
         {% endfor %}
+    </div>
+    <p class="mt-4 text-muted" data-filter-target="empty" hidden>{{ 'No media matches this search.'|trans }}</p>
     </div>
 {% endblock %}

@@ -1,0 +1,42 @@
+{#
+    A typical week at a glance: one row per day, one bar per rule. The first
+    rule wins, so it is drawn on top. The grey track is the default playlist.
+#}
+{% set colors = ['#5a5ff0', '#0e9f6e', '#d97706', '#db2777', '#0891b2', '#7c3aed'] %}
+{% set today = now|date('N') %}
+{% set now_minute = now|date('G') * 60 + now|date('i') %}
+<section class="card mb-6 p-5" aria-label="{{ 'A typical week'|trans }}">
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2>{{ 'A typical week'|trans }}</h2>
+        <p class="flex items-center gap-1.5 text-xs text-muted">
+            <span class="inline-block h-3 w-3 rounded-sm border border-line bg-wall"></span>
+            {{ 'Default playlist'|trans }}{% if owner.playlist %} ({{ owner.playlist.name }}){% endif %}
+        </p>
+    </div>
+    <div class="week">
+        {% for day, name in day_names %}
+            {% set previous = day == 1 ? 7 : day - 1 %}
+            <span class="{{ day == today ? 'font-semibold text-ink' }}">{{ name|trans }}</span>
+            <div class="week-track">
+                {% for rule in owner.scheduleRules %}
+                    {% set segments = [] %}
+                    {% if rule.startMinute == rule.endMinute %}
+                        {% if rule.hasDay(day) %}{% set segments = [[0, 1440]] %}{% endif %}
+                    {% elseif rule.startMinute < rule.endMinute %}
+                        {% if rule.hasDay(day) %}{% set segments = [[rule.startMinute, rule.endMinute]] %}{% endif %}
+                    {% else %}
+                        {% if rule.hasDay(day) %}{% set segments = segments|merge([[rule.startMinute, 1440]]) %}{% endif %}
+                        {% if rule.hasDay(previous) %}{% set segments = segments|merge([[0, rule.endMinute]]) %}{% endif %}
+                    {% endif %}
+                    {% for segment in segments %}
+                        <span class="week-bar" title="{{ rule.playlist.name }}"
+                              style="left: {{ (segment[0] / 14.4)|round(2) }}%; width: {{ ((segment[1] - segment[0]) / 14.4)|round(2) }}%; z-index: {{ 50 - loop.parent.loop.index }}; background: {{ colors[loop.parent.loop.index0 % 6] }}">{{ rule.playlist.name }}</span>
+                    {% endfor %}
+                {% endfor %}
+                {% if day == today %}<span class="week-now" style="left: {{ (now_minute / 14.4)|round(2) }}%; z-index: 60" title="{{ 'Now'|trans }}"></span>{% endif %}
+            </div>
+        {% endfor %}
+        <span></span>
+        <div class="week-hours" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+    </div>
+</section>

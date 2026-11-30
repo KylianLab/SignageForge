@@ -1,77 +1,94 @@
 @import "tailwindcss";
 
 /*
- * The dashboard borrows from wayfinding signs: sign blue for structure and
- * actions, signal yellow only for what is live or selected, and a DIN-style
- * face for headings. Fonts are the ones already on the machine: the site
- * must work on servers and desks without internet access.
+ * Dashboard look: quiet and dense, like a payments back office. White
+ * surfaces, slate text, one accent colour, thin borders and small shadows.
+ * Only system fonts: the site must work without internet access.
  */
 @theme {
-    --color-brand: #12406a;
-    --color-brand-dark: #0c3152;
-    --color-signal: #ffc61a;
-    --color-ink: #14212b;
-    --color-wall: #edf0f2;
-    --color-line: #d5dbe0;
-    --font-sign: Bahnschrift, "DIN Alternate", "DIN Next", "Barlow Semi Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+    --color-brand: #5a5ff0;
+    --color-brand-dark: #4648d4;
+    --color-ink: #1c2136;
+    --color-muted: #687385;
+    --color-wall: #f6f8fa;
+    --color-line: #e4e8ee;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --shadow-card: 0 1px 1px rgb(28 33 54 / 0.04), 0 2px 5px rgb(28 33 54 / 0.05);
+    --shadow-button: 0 1px 1px rgb(28 33 54 / 0.08), 0 0 0 1px rgb(28 33 54 / 0.1);
 }
 
 @layer base {
-    h1, h2, .font-sign {
-        font-family: var(--font-sign);
-        font-stretch: 90%;
-        letter-spacing: 0.005em;
-    }
-    h1 { font-size: 1.875rem; line-height: 1.15; font-weight: 600; }
+    body { font-size: 0.875rem; line-height: 1.45; }
+    h1 { font-size: 1.5rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+    h2 { font-size: 1rem; line-height: 1.4; font-weight: 600; }
     :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
     input[type="checkbox"], input[type="radio"] { accent-color: var(--color-brand); }
 }
 
 @utility btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-colors disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors disabled:opacity-50;
 }
 @utility btn-primary {
-    @apply btn bg-brand text-white hover:bg-brand-dark;
+    @apply btn bg-brand text-white shadow-sm hover:bg-brand-dark;
 }
 @utility btn-secondary {
-    @apply btn border border-line bg-white text-ink hover:border-brand hover:text-brand;
+    @apply btn bg-white text-ink shadow-button hover:bg-wall;
 }
 @utility btn-danger {
-    @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+    @apply btn bg-white text-red-700 shadow-button hover:bg-red-50;
 }
 @utility btn-icon {
-    @apply inline-flex h-8 w-8 items-center justify-center rounded-md text-gray-500 transition-colors hover:bg-wall hover:text-ink;
+    @apply inline-flex h-7 w-7 items-center justify-center rounded-md text-muted transition-colors hover:bg-wall hover:text-ink;
 }
 @utility input {
-    @apply w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none disabled:bg-wall disabled:text-gray-500;
+    @apply w-full rounded-md border-0 bg-white px-2.5 py-1.5 text-sm text-ink shadow-button placeholder:text-gray-400 focus:ring-2 focus:ring-brand/40 focus:outline-none disabled:bg-wall disabled:text-muted;
 }
 @utility label {
-    @apply mb-1 block text-xs font-medium text-gray-600;
+    @apply mb-1 block text-xs font-medium text-ink;
 }
 @utility card {
-    @apply rounded-lg border border-line bg-white;
+    @apply rounded-lg border border-line bg-white shadow-card;
 }
-/* A small plate: yellow marks what is on screen right now. */
+/* Status badges. */
 @utility plate {
-    @apply inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-xs font-medium;
+    @apply inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium whitespace-nowrap;
 }
 @utility plate-live {
-    @apply plate bg-signal text-ink;
+    @apply plate bg-brand/10 text-brand-dark;
 }
 @utility plate-quiet {
-    @apply plate bg-wall text-gray-600;
+    @apply plate bg-gray-100 text-gray-600;
+}
+@utility plate-ok {
+    @apply plate bg-green-100 text-green-800;
+}
+@utility plate-warn {
+    @apply plate bg-amber-100 text-amber-800;
 }
 
-/*
- * A miniature display. The stage keeps the same height whatever the
- * orientation, so a wall of landscape and portrait screens stays aligned.
- */
+/* Lists as tables: small grey headers, hairlines, a hover tint. */
+.table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.table th {
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+}
+.table td { padding: 0.625rem 1rem; border-bottom: 1px solid var(--color-line); vertical-align: middle; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table tbody tr:hover { background: var(--color-wall); }
+
+/* A miniature display, on the page of a screen or a group. */
 .display-stage {
     display: flex;
     align-items: center;
     justify-content: center;
     height: 9.5rem;
     background: var(--color-wall);
+    border-bottom: 1px solid var(--color-line);
     border-radius: 0.5rem 0.5rem 0 0;
 }
 .display {
@@ -82,11 +99,10 @@
     height: 7rem;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border: 3px solid var(--color-ink);
-    border-radius: 3px;
+    border-radius: 4px;
     background: var(--color-ink);
     color: rgb(255 255 255 / 0.7);
-    box-shadow: 0 6px 0 -3px rgb(20 33 43 / 0.18);
+    box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--color-line), 0 4px 10px rgb(28 33 54 / 0.12);
 }
 .display.is-portrait { height: 8rem; aspect-ratio: 9 / 16; }
 .display img { width: 100%; height: 100%; object-fit: cover; }
@@ -95,7 +111,7 @@
     position: absolute;
     inset: auto 0 0 0;
     padding: 0.15rem 0.35rem;
-    background: rgb(20 33 43 / 0.8);
+    background: rgb(28 33 54 / 0.8);
     color: #fff;
     font-size: 0.65rem;
     text-align: center;
@@ -108,14 +124,41 @@
     align-items: center;
     gap: 0.4rem;
     padding: 0.6rem 0;
-    border-bottom: 3px solid transparent;
-    color: #5c6b78;
+    border-bottom: 2px solid transparent;
+    color: var(--color-muted);
     font-size: 0.875rem;
     font-weight: 500;
     white-space: nowrap;
 }
 .tab:hover { color: var(--color-ink); }
-.tab[aria-current="page"] { border-bottom-color: var(--color-signal); color: var(--color-ink); }
+.tab[aria-current="page"] { border-bottom-color: var(--color-brand); color: var(--color-brand); }
+
+/* One week of a schedule: a row per day, a bar per rule. */
+.week { display: grid; grid-template-columns: 2.75rem 1fr; row-gap: 0.25rem; align-items: center; font-size: 0.75rem; color: var(--color-muted); }
+.week-track {
+    position: relative;
+    height: 1.5rem;
+    border-radius: 4px;
+    background:
+        repeating-linear-gradient(to right, transparent 0, transparent calc(25% - 1px), var(--color-line) calc(25% - 1px), var(--color-line) 25%),
+        var(--color-wall);
+    overflow: hidden;
+}
+.week-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    padding: 0 0.35rem;
+    overflow: hidden;
+    border-radius: 3px;
+    color: #fff;
+    font-size: 0.6875rem;
+    line-height: 1.5rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.week-now { position: absolute; top: 0; bottom: 0; width: 2px; background: #e5484d; }
+.week-hours { display: flex; justify-content: space-between; padding-top: 0.125rem; font-size: 0.6875rem; }
 
 /* The player runs fullscreen on a wall display: no scrollbars, no overscroll. */
 .player-root {

@@ -15,7 +15,7 @@
 {# A small picture of one media item, for lists. #}
 {% macro thumb(media, class = 'h-9 w-16') %}
     {% import 'components/icons.html.twig' as ui %}
-    <span class="flex shrink-0 items-center justify-center overflow-hidden rounded-sm bg-ink text-white/70 {{ class }}" aria-hidden="true">
+    <span class="flex shrink-0 items-center justify-center overflow-hidden rounded-sm bg-gray-100 text-gray-400 {{ class }}" aria-hidden="true">
         {% if media.type.value == 'IMAGE' %}
             <img src="{{ path('app_media_file', {id: media.id}) }}" alt="" loading="lazy" class="h-full w-full object-cover">
         {% else %}
@@ -30,6 +30,6 @@
     {% if first %}
         {{ _self.thumb(first.media, class) }}
     {% else %}
-        <span class="shrink-0 rounded-sm bg-ink {{ class }}" aria-hidden="true"></span>
+        <span class="shrink-0 rounded-sm bg-gray-100 {{ class }}" aria-hidden="true"></span>
     {% endif %}
 {% endmacro %}

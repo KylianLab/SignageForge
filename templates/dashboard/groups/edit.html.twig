@@ -10,7 +10,7 @@
     <div class="grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
     <div class="space-y-6">
     <section class="card">
-        <h2 class="border-b border-line p-4 text-lg font-semibold">{{ 'Screens in this group'|trans }}</h2>
+        <h2 class="border-b border-line p-4 text-base font-semibold">{{ 'Screens in this group'|trans }}</h2>
         <div class="divide-y divide-line">
             {% for screen in group.screens %}
                 <div class="flex items-center gap-4 px-4 py-3">
@@ -19,12 +19,12 @@
                     {% if is_granted('ROLE_ADMIN') %}
                         <form method="post" action="{{ path('app_groups_remove_screen', {id: group.id, screen: screen.id}) }}">
                             <input type="hidden" name="_token" value="{{ csrf_token('group-' ~ group.id) }}">
-                            <button class="text-sm text-gray-500 hover:text-red-600">{{ 'Remove from group'|trans }}</button>
+                            <button class="text-sm text-muted hover:text-red-600">{{ 'Remove from group'|trans }}</button>
                         </form>
                     {% endif %}
                 </div>
             {% else %}
-                <p class="p-4 text-sm text-gray-600">{{ 'No screens in this group yet.'|trans }}</p>
+                <p class="p-4 text-sm text-muted">{{ 'No screens in this group yet.'|trans }}</p>
             {% endfor %}
         </div>
 
@@ -59,7 +59,7 @@
         <section class="card flex flex-wrap items-center justify-between gap-3 p-5">
             <div class="text-sm">
                 <h2 class="text-base font-semibold">{{ 'Delete group'|trans }}</h2>
-                <p class="text-gray-600">{{ 'Its screens go back to their own playlist and schedule.'|trans }}</p>
+                <p class="text-muted">{{ 'Its screens go back to their own playlist and schedule.'|trans }}</p>
             </div>
             <form method="post" action="{{ path('app_groups_delete', {id: group.id}) }}"
                   data-turbo-confirm="{{ 'Delete %name%? Its screens go back to their own playlist and schedule.'|trans({'%name%': group.name}) }}">
@@ -79,7 +79,7 @@
                 {% if playing %}
                     <a href="{{ path('app_playlists_edit', {id: playing.id}) }}" class="plate-live">{{ playing.name }}</a>
                 {% else %}
-                    <span class="text-gray-600">{{ 'nothing'|trans }}</span>
+                    <span class="text-muted">{{ 'nothing'|trans }}</span>
                 {% endif %}
             </div>
             {% if is_granted('ROLE_EDITOR') %}
@@ -97,7 +97,7 @@
             {% else %}
                 <div><div class="label">{{ 'Default playlist'|trans }}</div>{{ group.playlist ? group.playlist.name : 'No playlist'|trans }}</div>
             {% endif %}
-            <p class="text-xs text-gray-600">{{ 'The default playlist, unless a schedule rule says otherwise.'|trans }}</p>
+            <p class="text-xs text-muted">{{ 'The default playlist, unless a schedule rule says otherwise.'|trans }}</p>
         </div>
     </aside>
     </div>

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Dashboard;
 
 use App\Entity\Media;
+use App\Entity\PlaylistItem;
 use App\Enum\MediaType;
 use App\Repository\MediaRepository;
 use App\Service\MediaStorage;
@@ -34,8 +35,18 @@ final class MediaController extends AbstractDashboardController
     #[Route('', name: 'app_media', methods: ['GET'])]
     public function index(): Response
     {
+        // In how many playlists each media appears, to show what is unused.
+        $usage = [];
+        $rows = $this->em->createQuery('SELECT m.id AS media, COUNT(DISTINCT p.id) AS playlists FROM '.PlaylistItem::class.' i JOIN i.media m JOIN i.playlist p WHERE p.organization = :organization GROUP BY m.id')
+            ->setParameter('organization', $this->organization()->getId(), 'ulid')
+            ->getArrayResult();
+        foreach ($rows as $row) {
+            $usage[(string) $row['media']] = (int) $row['playlists'];
+        }
+
         return $this->render('dashboard/media.html.twig', [
             'media' => $this->media->findBy(['organization' => $this->organization()], ['createdAt' => 'DESC']),
+            'usage' => $usage,
             'max_upload' => self::maxUploadSize(),
         ]);
     }

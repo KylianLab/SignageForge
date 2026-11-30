@@ -3,19 +3,19 @@
 
 {% block title %}{{ 'Sign in'|trans }} · Signage Forge{% endblock %}
 
-{% block body_class %}min-h-full bg-brand text-ink antialiased{% endblock %}
+{% block body_class %}min-h-full bg-wall text-ink antialiased{% endblock %}
 
 {% block body %}
     <main class="flex min-h-screen items-center justify-center px-4">
         <div class="w-full max-w-sm">
-            <div class="font-sign mb-6 flex items-center justify-center gap-2 text-2xl font-semibold text-white">
-                {{ ui.icon('cast', 'h-6 w-6 text-signal') }} Signage Forge
+            <div class="mb-6 flex items-center justify-center gap-2 text-lg font-semibold">
+                <span class="flex h-7 w-7 items-center justify-center rounded-md bg-brand text-white">{{ ui.icon('cast', 'h-4 w-4') }}</span> Signage Forge
             </div>
-            <div class="card space-y-5 border-0 p-6 shadow-xl">
-                <h1 class="text-2xl">{{ 'Sign in'|trans }}</h1>
+            <div class="card space-y-5 p-6">
+                <h1 class="text-xl">{{ 'Sign in'|trans }}</h1>
 
                 {% if error %}
-                    <p class="rounded-md border-l-4 border-red-600 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
+                    <p class="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
                         {{ error.messageKey == 'Invalid credentials.' ? 'Sign-in failed. Check your credentials and try again.'|trans : error.messageKey|trans(error.messageData, 'security') }}
                     </p>
                 {% endif %}
@@ -66,12 +66,12 @@
                 {% endif %}
 
                 {% if not providers.any %}
-                    <p class="text-center text-sm text-gray-500">
+                    <p class="text-center text-sm text-muted">
                         {{ 'No sign-in method is configured. Enable one in your environment (see .env).'|trans }}
                     </p>
                 {% endif %}
 
-                <p class="border-t border-line pt-4 text-xs text-gray-600">
+                <p class="border-t border-line pt-4 text-xs text-muted">
                     {{ 'To add a screen, open /pair on that screen.'|trans }}
                 </p>
             </div>

@@ -5,7 +5,7 @@
 
 {% block content %}
     <h1 class="mb-1">{{ 'Users'|trans }}</h1>
-    <p class="mb-6 max-w-3xl text-sm text-gray-600">
+    <p class="mb-6 max-w-3xl text-sm text-muted">
         {{ 'Viewers see everything; editors also manage media, playlists, schedules and widgets; admins also pair screens, manage groups and users; owners also manage admins and owners.'|trans }}
     </p>
 
@@ -32,7 +32,7 @@
             <div class="flex flex-wrap items-center gap-4 p-4">
                 <div class="min-w-0 flex-1">
                     <div class="truncate font-medium">{{ member.displayName }}{% if member == app.user %} <span class="text-xs font-normal text-gray-400">{{ '(you)'|trans }}</span>{% endif %}</div>
-                    <div class="truncate text-xs text-gray-500">{{ member.email }} · {{ {local: 'local account', ldap: 'LDAP', microsoft: 'Microsoft 365'}[member.authSource.value]|trans }}</div>
+                    <div class="truncate text-xs text-muted">{{ member.email }} · {{ {local: 'local account', ldap: 'LDAP', microsoft: 'Microsoft 365'}[member.authSource.value]|trans }}</div>
                 </div>
                 {% if manageable[loop.index0] %}
                     <form method="post" action="{{ path('app_users_role', {id: member.id}) }}" data-controller="autosubmit">

@@ -9,10 +9,10 @@
     {% set position_names = {'top-left': 'Top left', 'top-right': 'Top right', 'bottom-left': 'Bottom left', 'bottom-right': 'Bottom right'} %}
     {% set speed_names = {slow: 'Slow', normal: 'Normal', fast: 'Fast'} %}
     {{ include('dashboard/_owner_nav.html.twig', {tab: 'widgets'}) }}
-    <p class="mb-6 text-sm text-gray-600">{{ (is_group ? 'Shown over the content, on every screen of the group.' : 'Shown over the content, on this screen.')|trans }}</p>
+    <p class="mb-6 text-sm text-muted">{{ (is_group ? 'Shown over the content, on every screen of the group.' : 'Shown over the content, on this screen.')|trans }}</p>
 
     {% if not is_group and owner.group %}
-        <p class="mb-6 rounded-md border-l-4 border-amber-400 bg-white px-3 py-2 text-sm text-ink">
+        <p class="mb-6 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
             {{ 'This screen is in the group %name% and shows the group\'s widgets. The settings below apply again if it leaves the group.'|trans({'%name%': owner.group.name}) }}
             <a href="{{ path('app_widgets', {kind: 'groups', id: owner.group.id}) }}" class="underline">{{ 'Open the group\'s widgets'|trans }}</a>
         </p>
@@ -22,7 +22,7 @@
         <input type="hidden" name="_token" value="{{ csrf_token('widgets-' ~ owner.id) }}">
 
         <fieldset class="card space-y-3 p-5" {{ readonly ? 'disabled' }}>
-            <label class="font-sign flex items-center gap-2 text-lg font-semibold"><input type="checkbox" name="clock" value="1" {{ overlays.clock ? 'checked' }}> {{ 'Clock'|trans }}</label>
+            <label class="flex items-center gap-2 text-base font-semibold"><input type="checkbox" name="clock" value="1" {{ overlays.clock ? 'checked' }}> {{ 'Clock'|trans }}</label>
             <div class="flex flex-wrap items-center gap-4 text-sm">
                 <select name="clock_position" class="input w-auto" aria-label="{{ 'Position'|trans }}">
                     {% for position in positions %}<option value="{{ position }}" {{ overlays.clockPosition == position ? 'selected' }}>{{ position_names[position]|trans }}</option>{% endfor %}
@@ -32,7 +32,7 @@
         </fieldset>
 
         <fieldset class="card space-y-3 p-5" {{ readonly ? 'disabled' }}>
-            <label class="font-sign flex items-center gap-2 text-lg font-semibold"><input type="checkbox" name="weather" value="1" {{ overlays.weather ? 'checked' }} {{ weather_enabled ? '' : 'disabled' }}> {{ 'Weather'|trans }}</label>
+            <label class="flex items-center gap-2 text-base font-semibold"><input type="checkbox" name="weather" value="1" {{ overlays.weather ? 'checked' }} {{ weather_enabled ? '' : 'disabled' }}> {{ 'Weather'|trans }}</label>
             {% if weather_enabled %}
                 <div class="flex flex-wrap items-center gap-4 text-sm">
                     <input name="weather_place" value="{{ overlays.weatherLabel }}" placeholder="{{ 'City, Country (e.g. Brussels, Belgium)'|trans }}" class="input w-72" aria-label="{{ 'Place'|trans }}">
@@ -40,14 +40,14 @@
                         {% for position in positions %}<option value="{{ position }}" {{ overlays.weatherPosition == position ? 'selected' }}>{{ position_names[position]|trans }}</option>{% endfor %}
                     </select>
                 </div>
-                <p class="text-xs text-gray-500">{{ 'Current temperature and sky, refreshed every 15 minutes (data: Open-Meteo).'|trans }}</p>
+                <p class="text-xs text-muted">{{ 'Current temperature and sky, refreshed every 15 minutes (data: Open-Meteo).'|trans }}</p>
             {% else %}
-                <p class="text-xs text-gray-500">{{ 'The weather is turned off on this server (SIGNAGEFORGE_WEATHER=false).'|trans }}</p>
+                <p class="text-xs text-muted">{{ 'The weather is turned off on this server (SIGNAGEFORGE_WEATHER=false).'|trans }}</p>
             {% endif %}
         </fieldset>
 
         <fieldset class="card space-y-3 p-5" {{ readonly ? 'disabled' }}>
-            <label class="font-sign flex items-center gap-2 text-lg font-semibold"><input type="checkbox" name="ticker" value="1" {{ overlays.ticker ? 'checked' }}> {{ 'News ticker'|trans }}</label>
+            <label class="flex items-center gap-2 text-base font-semibold"><input type="checkbox" name="ticker" value="1" {{ overlays.ticker ? 'checked' }}> {{ 'News ticker'|trans }}</label>
             <textarea name="ticker_text" rows="4" maxlength="2000" placeholder="{{ 'One message per line'|trans }}" class="input" aria-label="{{ 'Ticker messages'|trans }}">{{ overlays.tickerText }}</textarea>
             <label class="flex items-center gap-2 text-sm">{{ 'Speed'|trans }}
                 <select name="ticker_speed" class="input w-auto">

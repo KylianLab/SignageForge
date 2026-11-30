@@ -49,7 +49,17 @@ yet.
 - [x] Screen groups: a group's playlist and schedule apply to all its screens
 - [x] Screen orientation (0°, 90°, 180°, 270°) and a settings page per screen
 - [x] Widgets over the content: clock, weather (Open-Meteo), news ticker
+- [x] Dashboard: screens at a glance (status, what plays now, what needs
+      attention), a weekly view of each schedule, where playlists and media
+      are used
 - [ ] More widgets: RSS feeds, a QR code, a countdown
+- [ ] Urgent message: take over one, several or all screens for a set time,
+      then go back to the usual content on its own
+- [ ] Start and end dates on media and on playlist items (content that expires)
+- [ ] Preview a playlist in the browser before putting it on a screen
+- [ ] A screenshot of what each screen really shows, sent by the player
+- [ ] Zones: split a screen into areas playing different playlists
+- [ ] History of who changed what
 
 ## Platform
 

@@ -5,10 +5,10 @@
 '"%name%" was deleted. Its screens play their own playlist again.': '"%name%" is verwijderd. De schermen spelen weer hun eigen afspeellijst.'
 '"%name%" was removed.': '"%name%" is verwijderd.'
 '%count% file uploaded.|%count% files uploaded.': '%count% bestand geüpload.|%count% bestanden geüpload.'
+'%count% group|%count% groups': '%count% groep|%count% groepen'
 '%count% item|%count% items': '%count% item|%count% items'
 '%count% migration(s) pending: run signageforge:upgrade': '%count% migratie(s) in afwachting: voer signageforge:upgrade uit'
-'%count% offline': '%count% offline'
-'%count% online': '%count% online'
+'%count% playlist|%count% playlists': '%count% afspeellijst|%count% afspeellijsten'
 '%count% schedule rule|%count% schedule rules': '%count% planningsregel|%count% planningsregels'
 '%count% screen added to the group.|%count% screens added to the group.': '%count% scherm aan de groep toegevoegd.|%count% schermen aan de groep toegevoegd.'
 '%count% screen|%count% screens': '%count% scherm|%count% schermen'
@@ -22,6 +22,8 @@
 (overnight): '(tot de volgende dag)'
 (you): (u)
 'A playlist is the list of media a screen plays in a loop.': 'Een afspeellijst is de lijst met media die een scherm in een lus afspeelt.'
+'A typical week': 'Een typische week'
+Actions: Acties
 'Add URL': 'URL toevoegen'
 'Add a local account': 'Een lokaal account toevoegen'
 'Add a rule': 'Een regel toevoegen'
@@ -43,10 +45,12 @@ Admin: Beheerder
 'Bottom right': Rechtsonder
 'Browser language': 'Taal van de browser'
 'Change language': 'Taal wijzigen'
+'Changes reach the screens as soon as you save.': 'Wijzigingen bereiken de schermen zodra u opslaat.'
 'Check now': 'Nu controleren'
 'City, Country (e.g. Brussels, Belgium)': 'Stad, land (bv. Brussel, België)'
 'Click to choose files · up to %size% each': 'Klik om bestanden te kiezen · max. %size% per bestand'
 Clock: Klok
+Content: Inhoud
 Continue: Doorgaan
 'Could not connect: %error%': 'Verbinden mislukt: %error%'
 'Could not find "%place%". Try "City, Country".': '"%place%" niet gevonden. Probeer "Stad, land".'
@@ -74,6 +78,7 @@ Done: Klaar
 'Drag to reorder': 'Sleep om te herschikken'
 Editor: Redacteur
 Email: E-mail
+Empty: Leeg
 'Enter a place for the weather.': 'Geef een plaats op voor het weer.'
 'Enter a valid email address.': 'Geef een geldig e-mailadres op.'
 'Enter a valid http(s) address.': 'Geef een geldig http(s)-adres op.'
@@ -129,6 +134,7 @@ Mon: Ma
 Name: Naam
 'Name (optional)': 'Naam (optioneel)'
 'Name the screen:': 'Geef het scherm een naam:'
+'Needs attention': 'Vraagt aandacht'
 'Never connected': 'Nooit verbonden'
 'New group name': 'Naam van de nieuwe groep'
 'New group, e.g. Lobby screens': 'Nieuwe groep, bv. Schermen inkomhal'
@@ -137,17 +143,22 @@ Name: Naam
 'No file received. Files must be smaller than %size%.': 'Geen bestand ontvangen. Bestanden moeten kleiner zijn dan %size%.'
 'No group': 'Geen groep'
 'No groups yet.': 'Nog geen groepen.'
+'No media matches this search.': 'Geen media gevonden voor deze zoekopdracht.'
 'No media yet.': 'Nog geen media.'
 'No media yet. Upload images or videos, or add a web page.': "Nog geen media. Upload afbeeldingen of video's, of voeg een webpagina toe."
 'No playlist': 'Geen afspeellijst'
 'No playlists yet.': 'Nog geen afspeellijsten.'
 'No release published yet on %repository%.': 'Nog geen release gepubliceerd op %repository%.'
 'No rules: the default playlist always plays.': 'Geen regels: de standaardafspeellijst speelt altijd.'
+'No screen matches this search.': 'Geen scherm gevonden voor deze zoekopdracht.'
+'No screen plays this playlist yet. Choose it on the Screens page.': 'Nog geen scherm speelt deze afspeellijst. Kies ze op de pagina Schermen.'
 'No screens in this group yet.': 'Nog geen schermen in deze groep.'
 'No screens yet. Open /pair on a display, then ask an admin to add it.': 'Nog geen schermen. Open /pair op een scherm en vraag dan een beheerder om het toe te voegen.'
 'No screens yet. Open /pair on a display, then enter its code above.': 'Nog geen schermen. Open /pair op een scherm en voer de code hierboven in.'
 'No sign-in method is configured. Enable one in your environment (see .env).': 'Er is geen aanmeldmethode ingesteld. Schakel er een in via uw omgeving (zie .env).'
 Normal: Normaal
+'Not in any playlist': 'In geen enkele afspeellijst'
+'Not used': 'Niet gebruikt'
 Now: Nu
 OR: OF
 Offline: Offline
@@ -181,6 +192,7 @@ Password: Wachtwoord
 Place: Plaats
 Play: Afspelen
 'Playing order': Afspeelvolgorde
+Playlist: Afspeellijst
 'Playlist name': 'Naam van de afspeellijst'
 'Playlist saved.': 'Afspeellijst opgeslagen.'
 Playlists: Afspeellijsten
@@ -215,12 +227,16 @@ Sat: Za
 Save: Opslaan
 Schedule: Planning
 'Schedule rule added.': 'Planningsregel toegevoegd.'
+Scheduled: Gepland
 'Scheduled now: %name%': 'Nu gepland: %name%'
+Screen: Scherm
 'Screen saved.': 'Scherm opgeslagen.'
 Screens: Schermen
 'Screens and playlist': 'Schermen en afspeellijst'
 "Screens in a group show the same content: the group's playlist and schedule.": 'Schermen in een groep tonen dezelfde inhoud: de afspeellijst en planning van de groep.'
 'Screens in this group': 'Schermen in deze groep'
+'Search a screen': 'Een scherm zoeken'
+'Search the library': 'Zoeken in de bibliotheek'
 'Seconds on screen': 'Seconden op het scherm'
 'Seconds on screen (empty = %seconds%s)': 'Seconden op het scherm (leeg = %seconds% s)'
 'Server version': Serverversie
@@ -229,6 +245,7 @@ Settings: Instellingen
 'Settings saved to %file%': 'Instellingen opgeslagen in %file%'
 'Setup token': Installatietoken
 'Show the date': 'De datum tonen'
+'Showing content': 'Tonen inhoud'
 'Shown over the content, on every screen of the group.': 'Getoond boven de inhoud, op elk scherm van de groep.'
 'Shown over the content, on this screen.': 'Getoond boven de inhoud, op dit scherm.'
 'Sign in': Aanmelden
@@ -293,6 +310,7 @@ Upload: Uploaden
 'Upload some in Media.': 'Upload er enkele in Media.'
 'Upload the images and videos to show, or add a web page.': "Upload de afbeeldingen en video's die u wilt tonen, of voeg een webpagina toe."
 Uploading…: Uploaden…
+'Used by': 'Gebruikt door'
 User: Gebruiker
 Username: Gebruikersnaam
 Users: Gebruikers
@@ -324,6 +342,8 @@ default: standaard
 'e.g. K7P2QX': 'bv. K7P2QX'
 'e.g. Main entrance, 1st floor': 'bv. Hoofdingang, 1e verdieping'
 full: volledig
+'has been offline since %date%.': 'is offline sinds %date%.'
+'has nothing to play.': 'heeft niets om af te spelen.'
 'local account': 'lokaal account'
 'no playlist': 'geen afspeellijst'
 'not writable by the web server': 'niet beschrijfbaar door de webserver'
@@ -331,6 +351,7 @@ nothing: niets
 'off': uit
 'offline · playing cached content': 'offline · speelt inhoud uit de cache'
 'on': aan
+'plays an empty playlist.': 'speelt een lege afspeellijst.'
 polling: polling
 unknown: onbekend
 'up to date': up-to-date

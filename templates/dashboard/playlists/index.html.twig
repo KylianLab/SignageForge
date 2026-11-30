@@ -15,24 +15,40 @@
     </form>
     {% endif %}
 
-    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {% for playlist in playlists %}
-            <a href="{{ path('app_playlists_edit', {id: playlist.id}) }}" class="card block overflow-hidden hover:border-brand">
-                <div class="flex h-20 gap-px bg-ink">
-                    {% for item in playlist.items|slice(0, 4) %}
-                        {{ tv.thumb(item.media, 'h-full min-w-0 flex-1 rounded-none') }}
+    {% if playlists is not empty %}
+        <div class="card overflow-x-auto">
+            <table class="table">
+                <thead><tr><th>{{ 'Playlist'|trans }}</th><th>{{ 'Content'|trans }}</th><th>{{ 'Used by'|trans }}</th></tr></thead>
+                <tbody>
+                    {% for playlist in playlists %}
+                        <tr>
+                            <td>
+                                <a href="{{ path('app_playlists_edit', {id: playlist.id}) }}" class="flex items-center gap-3">
+                                    {{ tv.thumb_playlist(playlist, 'h-9 w-16') }}
+                                    <span class="truncate font-medium text-ink">{{ playlist.name }}</span>
+                                </a>
+                            </td>
+                            <td>
+                                {% if playlist.items is empty %}
+                                    <span class="plate-warn">{{ 'Empty'|trans }}</span>
+                                {% else %}
+                                    {{ '%count% item|%count% items'|trans({'%count%': playlist.items|length}) }}
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% set users = playlist.screens|length + playlist.groups|length %}
+                                {% if users %}
+                                    {{ '%count% screen|%count% screens'|trans({'%count%': playlist.screens|length}) }}{% if playlist.groups|length %}, {{ '%count% group|%count% groups'|trans({'%count%': playlist.groups|length}) }}{% endif %}
+                                {% else %}
+                                    <span class="text-muted">{{ 'Not used'|trans }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
                     {% endfor %}
-                </div>
-                <div class="p-4">
-                    <h2 class="truncate text-lg leading-tight font-semibold">{{ playlist.name }}</h2>
-                    <div class="mt-1 text-xs text-gray-600">
-                        {{ '%count% item|%count% items'|trans({'%count%': playlist.items|length}) }}
-                        · {{ '%count% screen|%count% screens'|trans({'%count%': playlist.screens|length}) }}
-                    </div>
-                </div>
-            </a>
-        {% else %}
-            <p class="text-gray-600 sm:col-span-2">{{ 'No playlists yet.'|trans }} {{ 'A playlist is the list of media a screen plays in a loop.'|trans }}</p>
-        {% endfor %}
-    </div>
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">{{ 'No playlists yet.'|trans }} {{ 'A playlist is the list of media a screen plays in a loop.'|trans }}</p>
+    {% endif %}
 {% endblock %}

@@ -9,13 +9,13 @@
     <section class="card mb-8 space-y-4 p-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h2 class="text-xl font-semibold">{{ 'Version %version%'|trans({'%version%': version}) }}</h2>
+                <h2 class="text-base font-semibold">{{ 'Version %version%'|trans({'%version%': version}) }}</h2>
                 {% if not checks_enabled %}
-                    <p class="text-sm text-gray-500">{{ 'Update checks are off (SIGNAGEFORGE_UPDATE_REPOSITORY is empty).'|trans }}</p>
+                    <p class="text-sm text-muted">{{ 'Update checks are off (SIGNAGEFORGE_UPDATE_REPOSITORY is empty).'|trans }}</p>
                 {% elseif check_error %}
                     <p class="text-sm text-amber-700">{{ 'Could not reach GitHub: %error%'|trans({'%error%': check_error}) }}</p>
                 {% elseif release is null %}
-                    <p class="text-sm text-gray-500">{{ 'No release published yet on %repository%.'|trans({'%repository%': repository}) }}</p>
+                    <p class="text-sm text-muted">{{ 'No release published yet on %repository%.'|trans({'%repository%': repository}) }}</p>
                 {% elseif update_available %}
                     <p class="text-sm text-green-700">
                         {% if release.publishedAt %}
@@ -26,7 +26,7 @@
                         <a href="{{ release.pageUrl }}" target="_blank" rel="noopener noreferrer" class="underline">{{ 'What\'s new'|trans }}</a>
                     </p>
                 {% else %}
-                    <p class="text-sm text-gray-500">{{ 'This is the latest version.'|trans }}</p>
+                    <p class="text-sm text-muted">{{ 'This is the latest version.'|trans }}</p>
                 {% endif %}
             </div>
             {% if checks_enabled %}
@@ -51,9 +51,9 @@
                     {% elseif web_updates and not release.hasPackage %}
                         <p class="text-amber-700">{{ 'This release has no ready-to-install package.'|trans }}</p>
                     {% endif %}
-                    <p class="text-gray-600">{{ 'To update, run on the server:'|trans }}</p>
+                    <p class="text-muted">{{ 'To update, run on the server:'|trans }}</p>
                     <pre class="overflow-x-auto rounded-md bg-ink px-3 py-2 text-xs text-white">php bin/console signageforge:self-update</pre>
-                    <p class="text-xs text-gray-500">{{ 'Or with git:'|trans }} <code>git pull</code>, <code>composer install --no-dev -o</code>, <code>php bin/console signageforge:upgrade</code></p>
+                    <p class="text-xs text-muted">{{ 'Or with git:'|trans }} <code>git pull</code>, <code>composer install --no-dev -o</code>, <code>php bin/console signageforge:upgrade</code></p>
                 </div>
             {% endif %}
         {% endif %}
@@ -67,7 +67,7 @@
                     {{ {running: 'Update in progress…', done: 'Last update finished', failed: 'Last update failed'}[status.state]|default(status.state)|trans }}
                     {% if status.version %}({{ status.version }}){% endif %}
                 </p>
-                <ol class="space-y-1 font-mono text-xs whitespace-pre-wrap text-gray-600" data-update-status-target="log">
+                <ol class="space-y-1 font-mono text-xs whitespace-pre-wrap text-muted" data-update-status-target="log">
                     {% for line in status.log %}<li>{{ line }}</li>{% endfor %}
                 </ol>
             </div>
@@ -75,10 +75,10 @@
     </section>
 
     <section class="card divide-y divide-line">
-        <h2 class="p-4 text-lg font-semibold">{{ 'Health'|trans }}</h2>
+        <h2 class="p-4 text-base font-semibold">{{ 'Health'|trans }}</h2>
         {% for check in health %}
             <div class="flex items-center justify-between gap-4 px-4 py-3 text-sm">
-                <span class="text-gray-600">{{ check.label|trans }}</span>
+                <span class="text-muted">{{ check.label|trans }}</span>
                 <span class="flex items-center gap-2 {{ check.ok ? 'text-gray-900' : 'text-amber-700' }}">
                     <span class="h-2 w-2 rounded-full {{ check.ok ? 'bg-green-600' : 'bg-amber-500' }}" aria-hidden="true"></span>
                     {{ check.value|trans }}

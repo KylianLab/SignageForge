@@ -4,7 +4,7 @@
 #}
 {% import 'components/icons.html.twig' as ui %}
 {% set is_group = kind == 'groups' %}
-<a href="{{ path(is_group ? 'app_groups' : 'app_dashboard') }}" class="mb-3 inline-flex items-center gap-1 text-sm text-gray-600 hover:text-ink">
+<a href="{{ path(is_group ? 'app_groups' : 'app_dashboard') }}" class="mb-3 inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
     {{ ui.icon('back') }} {{ (is_group ? 'Groups' : 'Screens')|trans }}
 </a>
 <div class="mb-1 flex flex-wrap items-center gap-x-3 gap-y-1">

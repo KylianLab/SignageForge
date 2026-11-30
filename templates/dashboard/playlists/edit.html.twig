@@ -5,7 +5,7 @@
 {% block page_title %}{{ playlist.name }}{% endblock %}
 
 {% block content %}
-    <a href="{{ path('app_playlists') }}" class="mb-3 inline-flex items-center gap-1 text-sm text-gray-600 hover:text-ink">
+    <a href="{{ path('app_playlists') }}" class="mb-3 inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
         {{ ui.icon('back') }} {{ 'Playlists'|trans }}
     </a>
 
@@ -21,7 +21,7 @@
                     <span class="text-xs text-gray-400">{{ item.media.type.value == 'VIDEO' ? 'full'|trans : (item.effectiveDurationMs / 1000)|round ~ 's' }}</span>
                 </li>
             {% else %}
-                <li class="text-sm text-gray-600">{{ 'This playlist is empty.'|trans }}</li>
+                <li class="text-sm text-muted">{{ 'This playlist is empty.'|trans }}</li>
             {% endfor %}
         </ol>
     {% else %}
@@ -29,16 +29,27 @@
           data-controller="playlist-editor" data-action="submit->playlist-editor#prepare">
         <input type="hidden" name="_token" value="{{ csrf_token('playlist-' ~ playlist.id) }}">
 
-        <div class="mb-6 flex items-center gap-3">
+        <div class="mb-2 flex items-center gap-3">
             <input name="name" value="{{ playlist.name }}" required maxlength="80" aria-label="{{ 'Playlist name'|trans }}"
-                   class="input font-sign flex-1 text-xl font-semibold" data-action="input->playlist-editor#markDirty">
+                   class="input flex-1 text-base font-semibold" data-action="input->playlist-editor#markDirty">
             <button class="btn-primary">{{ ui.icon('save') }} <span data-playlist-editor-target="saveLabel">{{ 'Save'|trans }}</span></button>
         </div>
 
+        <p class="mb-6 text-muted">
+            {% if playlist.screens|length or playlist.groups|length %}
+                {{ 'Changes reach the screens as soon as you save.'|trans }}
+                {{ 'Used by'|trans }}
+                {% for screen in playlist.screens %}<a href="{{ path('app_screens_edit', {id: screen.id}) }}" class="plate-quiet mr-1 hover:text-brand">{{ screen.name }}</a>{% endfor %}
+                {% for group in playlist.groups %}<a href="{{ path('app_groups_edit', {id: group.id}) }}" class="plate-quiet mr-1 hover:text-brand">{{ group.name }}</a>{% endfor %}
+            {% else %}
+                {{ 'No screen plays this playlist yet. Choose it on the Screens page.'|trans }}
+            {% endif %}
+        </p>
+
         <div class="grid items-start gap-8 lg:grid-cols-[3fr_2fr]">
             <section>
-                <h2 class="mb-3 text-lg font-semibold">{{ 'Playing order'|trans }}</h2>
-                <p class="text-sm text-gray-600 {{ playlist.items is empty ? '' : 'hidden' }}" data-playlist-editor-target="empty">
+                <h2 class="mb-3 text-base font-semibold">{{ 'Playing order'|trans }}</h2>
+                <p class="text-sm text-muted {{ playlist.items is empty ? '' : 'hidden' }}" data-playlist-editor-target="empty">
                     {{ 'Add media from the library.'|trans }}
                 </p>
                 <ol class="space-y-2" data-playlist-editor-target="list">
@@ -49,7 +60,7 @@
             </section>
 
             <section>
-                <h2 class="mb-3 text-lg font-semibold">{{ 'Library'|trans }}</h2>
+                <h2 class="mb-3 text-base font-semibold">{{ 'Library'|trans }}</h2>
                 <div class="space-y-2">
                     {% for media in library %}
                         <button type="button" data-action="playlist-editor#add" data-playlist-editor-media-param="{{ media.id }}"
@@ -63,7 +74,7 @@
                             {{ include('dashboard/playlists/_item.html.twig', {media: media}) }}
                         </template>
                     {% else %}
-                        <p class="text-sm text-gray-600">
+                        <p class="text-sm text-muted">
                             {{ 'No media yet.'|trans }} <a href="{{ path('app_media') }}" class="text-brand underline">{{ 'Upload some in Media.'|trans }}</a>
                         </p>
                     {% endfor %}

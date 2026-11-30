@@ -3,89 +3,132 @@
 <turbo-frame id="screen-list">
     {% if screens is not empty %}
         {% set online_count = screens|filter(s => s.online)|length %}
-        <p class="mb-4 flex flex-wrap gap-2 text-sm">
-            {% if online_count %}
-                <span class="plate bg-green-100 text-green-800"><span class="h-1.5 w-1.5 rounded-full bg-green-600"></span> {{ '%count% online'|trans({'%count%': online_count}) }}</span>
-            {% endif %}
-            {% if screens|length > online_count %}
-                <span class="plate plate-quiet"><span class="h-1.5 w-1.5 rounded-full bg-gray-400"></span> {{ '%count% offline'|trans({'%count%': screens|length - online_count}) }}</span>
+        {% set offline = screens|filter(s => not s.online and s.lastSeenAt) %}
+        {% set waiting = screens|filter(s => not s.lastSeenAt) %}
+        {% set silent = screens|filter(s => not s.playlistAt(now) or s.playlistAt(now).items is empty) %}
+
+        <dl class="card mb-5 grid grid-cols-2 divide-line sm:grid-cols-4 sm:divide-x">
+            <div class="px-5 py-4">
+                <dt class="text-xs text-muted">{{ 'Online'|trans }}</dt>
+                <dd class="mt-1 text-xl font-semibold tabular-nums">{{ online_count }} <span class="text-sm font-normal text-muted">/ {{ screens|length }}</span></dd>
+            </div>
+            <div class="px-5 py-4">
+                <dt class="text-xs text-muted">{{ 'Showing content'|trans }}</dt>
+                <dd class="mt-1 text-xl font-semibold tabular-nums">{{ screens|length - silent|length }} <span class="text-sm font-normal text-muted">/ {{ screens|length }}</span></dd>
+            </div>
+            <div class="px-5 py-4">
+                <dt class="text-xs text-muted">{{ 'Playlists'|trans }}</dt>
+                <dd class="mt-1 text-xl font-semibold tabular-nums">{{ playlists|length }}</dd>
+            </div>
+            <div class="px-5 py-4">
+                <dt class="text-xs text-muted">{{ 'Groups'|trans }}</dt>
+                <dd class="mt-1 text-xl font-semibold tabular-nums">{{ groups|length }}</dd>
+            </div>
+        </dl>
+
+        {% if offline is not empty or silent is not empty %}
+            <section class="mb-5 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-amber-900">
+                <h2 class="mb-1 text-sm">{{ 'Needs attention'|trans }}</h2>
+                <ul class="space-y-0.5">
+                    {% for screen in offline %}
+                        <li><a href="{{ path('app_screens_edit', {id: screen.id}) }}" data-turbo-frame="_top" class="font-medium underline">{{ screen.name }}</a>
+                            {{ 'has been offline since %date%.'|trans({'%date%': screen.lastSeenAt|date('Y-m-d H:i')}) }}</li>
+                    {% endfor %}
+                    {% for screen in silent %}
+                        <li><a href="{{ path('app_screens_edit', {id: screen.id}) }}" data-turbo-frame="_top" class="font-medium underline">{{ screen.name }}</a>
+                            {{ (screen.playlistAt(now) ? 'plays an empty playlist.' : 'has nothing to play.')|trans }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endif %}
+
+        <div class="card overflow-x-auto">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>{{ 'Screen'|trans }}</th>
+                        <th>{{ 'Status'|trans }}</th>
+                        <th>{{ 'On screen now'|trans }}</th>
+                        <th>{{ 'Default playlist'|trans }}</th>
+                        <th><span class="sr-only">{{ 'Actions'|trans }}</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for screen in screens %}
+                        {% set online = screen.online %}
+                        {% set playing = screen.playlistAt(now) %}
+                        {% set default = screen.group ? screen.group.playlist : screen.playlist %}
+                        <tr data-filter-row>
+                            <td>
+                                <a href="{{ path('app_screens_edit', {id: screen.id}) }}" data-turbo-frame="_top" class="flex items-center gap-3">
+                                    {{ tv.thumb_playlist(playing, 'h-9 w-16') }}
+                                    <span class="min-w-0">
+                                        <span class="block truncate font-medium text-ink">{{ screen.name }}</span>
+                                        {% if screen.location or screen.orientation.rotation %}
+                                            <span class="block truncate text-xs text-muted">{{ screen.location }}{% if screen.location and screen.orientation.rotation %} · {% endif %}{% if screen.orientation.rotation %}{{ screen.orientation.rotation }}°{% endif %}</span>
+                                        {% endif %}
+                                    </span>
+                                </a>
+                            </td>
+                            <td>
+                                {% if online %}
+                                    <span class="plate-ok">{{ 'Online'|trans }}</span>
+                                {% elseif screen.lastSeenAt %}
+                                    <span class="plate-quiet" title="{{ 'Offline · last seen %date%'|trans({'%date%': screen.lastSeenAt|date('Y-m-d H:i')}) }}">{{ 'Offline'|trans }}</span>
+                                    <span class="block text-xs text-muted">{{ screen.lastSeenAt|date('Y-m-d H:i') }}</span>
+                                {% else %}
+                                    <span class="plate-warn" title="{{ 'Waiting for the screen to connect'|trans }}">{{ 'Never connected'|trans }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if playing %}
+                                    <a href="{{ path('app_playlists_edit', {id: playing.id}) }}" data-turbo-frame="_top" class="hover:text-brand">{{ playing.name }}</a>
+                                    {% if not default or playing.id != default.id %}
+                                        <span class="plate-live ml-1" title="{{ 'Scheduled now: %name%'|trans({'%name%': playing.name}) }}">{{ ui.icon('calendar', 'h-3 w-3') }} {{ 'Scheduled'|trans }}</span>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="text-muted">{{ 'nothing'|trans }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if screen.group %}
+                                    <a href="{{ path('app_groups_edit', {id: screen.group.id}) }}" data-turbo-frame="_top" class="inline-flex items-center gap-1.5 hover:text-brand">
+                                        {{ ui.icon('group', 'h-3.5 w-3.5 text-muted') }} {{ 'Plays the group %name%'|trans({'%name%': screen.group.name}) }}
+                                    </a>
+                                {% elseif is_granted('ROLE_EDITOR') %}
+                                    <form method="post" action="{{ path('app_screens_playlist', {id: screen.id}) }}" data-controller="autosubmit" data-turbo-frame="_top">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('screen-' ~ screen.id) }}">
+                                        <label class="sr-only" for="playlist-{{ screen.id }}">{{ 'Default playlist'|trans }} · {{ screen.name }}</label>
+                                        <select id="playlist-{{ screen.id }}" name="playlist" class="input w-44 py-1" data-action="autosubmit#submit">
+                                            <option value="">{{ 'No playlist'|trans }}</option>
+                                            {% for playlist in playlists %}
+                                                <option value="{{ playlist.id }}" {{ screen.playlist and screen.playlist.id == playlist.id ? 'selected' }}>{{ playlist.name }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <noscript><button class="btn-secondary mt-1">{{ 'Save'|trans }}</button></noscript>
+                                    </form>
+                                {% else %}
+                                    {{ screen.playlist ? screen.playlist.name : 'No playlist'|trans }}
+                                {% endif %}
+                            </td>
+                            <td class="text-right whitespace-nowrap">
+                                <a href="{{ path('app_schedule', {kind: 'screens', id: screen.id}) }}" data-turbo-frame="_top" class="btn-icon" title="{{ 'Schedule'|trans }}">{{ ui.icon('calendar') }}<span class="sr-only">{{ 'Schedule'|trans }}</span></a>
+                                <a href="{{ path('app_widgets', {kind: 'screens', id: screen.id}) }}" data-turbo-frame="_top" class="btn-icon" title="{{ 'Widgets'|trans }}">{{ ui.icon('widgets') }}<span class="sr-only">{{ 'Widgets'|trans }}</span></a>
+                                <a href="{{ path('app_player', {token: screen.deviceToken}) }}" target="_blank" rel="noopener noreferrer" data-turbo="false" class="btn-icon" title="{{ 'Preview in a new tab'|trans }}">{{ ui.icon('external') }}<span class="sr-only">{{ 'Preview'|trans }}</span></a>
+                                <a href="{{ path('app_screens_edit', {id: screen.id}) }}" data-turbo-frame="_top" class="btn-secondary ml-1 py-1">{{ 'Settings'|trans }}</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">
+            {% if is_granted('ROLE_ADMIN') %}
+                {{ 'No screens yet. Open /pair on a display, then enter its code above.'|trans }}
+            {% else %}
+                {{ 'No screens yet. Open /pair on a display, then ask an admin to add it.'|trans }}
             {% endif %}
         </p>
     {% endif %}
-    <div class="grid grid-cols-[repeat(auto-fill,minmax(19rem,1fr))] gap-5">
-        {% for screen in screens %}
-            {% set online = screen.online %}
-            {% set playing = screen.playlistAt(now) %}
-            {% set default = screen.group ? screen.group.playlist : screen.playlist %}
-            <article class="card flex flex-col">
-                <a href="{{ path('app_screens_edit', {id: screen.id}) }}" data-turbo-frame="_top" class="display-stage" tabindex="-1">
-                    {{ tv.display(playing, screen.orientation.rotation in [90, 270], not online, online ? null : (screen.lastSeenAt ? 'Offline'|trans : 'Never connected'|trans)) }}
-                </a>
-                <div class="flex flex-1 flex-col gap-3 p-4">
-                    <div>
-                        <h2 class="flex items-center gap-2 text-lg leading-tight font-semibold">
-                            <span class="h-2 w-2 shrink-0 rounded-full {{ online ? 'bg-green-600' : 'bg-gray-400' }}" aria-hidden="true"></span>
-                            <a href="{{ path('app_screens_edit', {id: screen.id}) }}" data-turbo-frame="_top" class="truncate hover:text-brand">{{ screen.name }}</a>
-                        </h2>
-                        <p class="mt-0.5 text-xs text-gray-600">
-                            {% if screen.location %}{{ screen.location }} · {% endif %}
-                            {% if screen.orientation.rotation %}{{ screen.orientation.rotation }}° · {% endif %}
-                            {% if online %}
-                                {{ 'Online'|trans }}
-                            {% elseif screen.lastSeenAt %}
-                                {{ 'Offline · last seen %date%'|trans({'%date%': screen.lastSeenAt|date('Y-m-d H:i')}) }}
-                            {% else %}
-                                {{ 'Waiting for the screen to connect'|trans }}
-                            {% endif %}
-                        </p>
-                    </div>
-
-                    <div class="text-sm">
-                        {% if screen.group %}
-                            <a href="{{ path('app_groups_edit', {id: screen.group.id}) }}" data-turbo-frame="_top" class="inline-flex items-center gap-1.5 text-ink underline decoration-line underline-offset-4 hover:decoration-brand">
-                                {{ ui.icon('group') }} {{ 'Plays the group %name%'|trans({'%name%': screen.group.name}) }}
-                            </a>
-                        {% elseif is_granted('ROLE_EDITOR') %}
-                            <form method="post" action="{{ path('app_screens_playlist', {id: screen.id}) }}" data-controller="autosubmit" data-turbo-frame="_top">
-                                <input type="hidden" name="_token" value="{{ csrf_token('screen-' ~ screen.id) }}">
-                                <label class="label" for="playlist-{{ screen.id }}">{{ 'Default playlist'|trans }}<span class="sr-only"> · {{ screen.name }}</span></label>
-                                <select id="playlist-{{ screen.id }}" name="playlist" class="input" data-action="autosubmit#submit">
-                                    <option value="">{{ 'No playlist'|trans }}</option>
-                                    {% for playlist in playlists %}
-                                        <option value="{{ playlist.id }}" {{ screen.playlist and screen.playlist.id == playlist.id ? 'selected' }}>{{ playlist.name }}</option>
-                                    {% endfor %}
-                                </select>
-                                <noscript><button class="btn-secondary mt-1">{{ 'Save'|trans }}</button></noscript>
-                            </form>
-                        {% else %}
-                            <span class="text-gray-600">{{ screen.playlist ? screen.playlist.name : 'No playlist'|trans }}</span>
-                        {% endif %}
-                        {% if playing and (not default or playing.id != default.id) %}
-                            <p class="mt-2"><span class="plate-live">{{ ui.icon('calendar', 'h-3 w-3') }} {{ 'Scheduled now: %name%'|trans({'%name%': playing.name}) }}</span></p>
-                        {% endif %}
-                    </div>
-
-                    <div class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line pt-3 text-sm">
-                        <a href="{{ path('app_screens_edit', {id: screen.id}) }}" data-turbo-frame="_top" class="hover:text-brand">{{ 'Settings'|trans }}</a>
-                        <a href="{{ path('app_schedule', {kind: 'screens', id: screen.id}) }}" data-turbo-frame="_top" class="hover:text-brand">
-                            {{ 'Schedule'|trans }}{% if screen.scheduleRules|length %} ({{ screen.scheduleRules|length }}){% endif %}
-                        </a>
-                        <a href="{{ path('app_widgets', {kind: 'screens', id: screen.id}) }}" data-turbo-frame="_top" class="hover:text-brand">{{ 'Widgets'|trans }}</a>
-                        <a href="{{ path('app_player', {token: screen.deviceToken}) }}" target="_blank" rel="noopener noreferrer"
-                           title="{{ 'Preview in a new tab'|trans }}" class="ml-auto inline-flex items-center gap-1 hover:text-brand" data-turbo="false">
-                            {{ ui.icon('external') }} {{ 'Preview'|trans }}
-                        </a>
-                    </div>
-                </div>
-            </article>
-        {% else %}
-            <p class="col-span-full text-gray-600">
-                {% if is_granted('ROLE_ADMIN') %}
-                    {{ 'No screens yet. Open /pair on a display, then enter its code above.'|trans }}
-                {% else %}
-                    {{ 'No screens yet. Open /pair on a display, then ask an admin to add it.'|trans }}
-                {% endif %}
-            </p>
-        {% endfor %}
-    </div>
 </turbo-frame>

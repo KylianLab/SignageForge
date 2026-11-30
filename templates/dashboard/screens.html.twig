@@ -4,31 +4,38 @@
 {% block page_title %}{{ 'Screens'|trans }}{% endblock %}
 
 {% block content %}
-    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <div data-controller="filter">
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
         <h1>{{ 'Screens'|trans }}</h1>
-        {% if is_granted('ROLE_ADMIN') %}
-        <details class="relative">
-            <summary class="btn-primary cursor-pointer list-none [&::-webkit-details-marker]:hidden">{{ ui.icon('plus') }} {{ 'Pair a screen'|trans }}</summary>
-            <form method="post" action="{{ path('app_screens_claim') }}" class="card absolute right-0 z-10 mt-2 w-80 max-w-[calc(100vw-2rem)] space-y-4 p-4 shadow-lg">
-                <input type="hidden" name="_token" value="{{ csrf_token('screen-claim') }}">
-                <ol class="list-decimal space-y-3 pl-5 text-sm marker:font-semibold">
-                    <li>{{ 'On the display, open this address in a browser:'|trans }}
-                        <code class="mt-1 block rounded-sm bg-wall px-2 py-1 text-xs break-all">{{ url('app_pair') }}</code>
-                    </li>
-                    <li>
-                        <label for="claim-code">{{ 'Enter the code it shows:'|trans }}</label>
-                        <input id="claim-code" name="code" required minlength="4" maxlength="12" autocomplete="off"
-                               placeholder="{{ 'e.g. K7P2QX'|trans }}" class="input mt-1 font-mono tracking-widest uppercase">
-                    </li>
-                    <li>
-                        <label for="claim-name">{{ 'Name the screen:'|trans }}</label>
-                        <input id="claim-name" name="name" maxlength="80" placeholder="{{ 'Lobby screen'|trans }}" class="input mt-1">
-                    </li>
-                </ol>
-                <button class="btn-primary w-full">{{ 'Add screen'|trans }}</button>
-            </form>
-        </details>
-        {% endif %}
+        <div class="flex flex-wrap items-center gap-2">
+            {% if screens|length > 5 %}
+                <input type="search" class="input w-56" placeholder="{{ 'Search a screen'|trans }}" aria-label="{{ 'Search a screen'|trans }}"
+                       data-filter-target="input" data-action="input->filter#apply">
+            {% endif %}
+            {% if is_granted('ROLE_ADMIN') %}
+            <details class="relative">
+                <summary class="btn-primary cursor-pointer list-none [&::-webkit-details-marker]:hidden">{{ ui.icon('plus') }} {{ 'Pair a screen'|trans }}</summary>
+                <form method="post" action="{{ path('app_screens_claim') }}" class="card absolute right-0 z-10 mt-2 w-80 max-w-[calc(100vw-2rem)] space-y-4 p-4 shadow-lg">
+                    <input type="hidden" name="_token" value="{{ csrf_token('screen-claim') }}">
+                    <ol class="list-decimal space-y-3 pl-5 text-sm marker:font-semibold marker:text-muted">
+                        <li>{{ 'On the display, open this address in a browser:'|trans }}
+                            <code class="mt-1 block rounded bg-wall px-2 py-1 text-xs break-all">{{ url('app_pair') }}</code>
+                        </li>
+                        <li>
+                            <label for="claim-code">{{ 'Enter the code it shows:'|trans }}</label>
+                            <input id="claim-code" name="code" required minlength="4" maxlength="12" autocomplete="off"
+                                   placeholder="{{ 'e.g. K7P2QX'|trans }}" class="input mt-1 font-mono tracking-widest uppercase">
+                        </li>
+                        <li>
+                            <label for="claim-name">{{ 'Name the screen:'|trans }}</label>
+                            <input id="claim-name" name="name" maxlength="80" placeholder="{{ 'Lobby screen'|trans }}" class="input mt-1">
+                        </li>
+                    </ol>
+                    <button class="btn-primary w-full">{{ 'Add screen'|trans }}</button>
+                </form>
+            </details>
+            {% endif %}
+        </div>
     </div>
 
     {% if screens is empty or playlists is empty %}
@@ -37,21 +44,21 @@
             {done: playlists is not empty, title: 'Create a playlist'|trans, text: 'Put the media in the order they should play.'|trans, route: 'app_playlists'},
             {done: screens is not empty, title: 'Pair a screen'|trans, text: 'Open /pair on the display, then enter its code here.'|trans, route: null},
         ] %}
-        <section class="card mb-8 p-5">
-            <h2 class="mb-4 text-lg font-semibold">{{ 'Three steps to your first screen'|trans }}</h2>
+        <section class="card mb-6 p-5">
+            <h2 class="mb-4">{{ 'Three steps to your first screen'|trans }}</h2>
             <ol class="grid gap-4 sm:grid-cols-3">
                 {% for step in steps %}
                     <li class="flex gap-3">
-                        <span class="font-sign flex h-7 w-7 shrink-0 items-center justify-center rounded-sm text-sm font-semibold {{ step.done ? 'bg-green-100 text-green-800' : 'bg-signal text-ink' }}">
-                            {% if step.done %}{{ ui.icon('check') }}<span class="sr-only">{{ 'Done'|trans }}</span>{% else %}{{ loop.index }}{% endif %}
+                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold {{ step.done ? 'bg-green-100 text-green-800' : 'bg-brand text-white' }}">
+                            {% if step.done %}{{ ui.icon('check', 'h-3.5 w-3.5') }}<span class="sr-only">{{ 'Done'|trans }}</span>{% else %}{{ loop.index }}{% endif %}
                         </span>
-                        <div class="text-sm">
+                        <div>
                             {% if step.route and is_granted('ROLE_EDITOR') %}
-                                <a href="{{ path(step.route) }}" class="font-semibold underline decoration-line underline-offset-4 hover:decoration-brand">{{ step.title }}</a>
+                                <a href="{{ path(step.route) }}" class="font-medium text-brand hover:underline">{{ step.title }}</a>
                             {% else %}
-                                <span class="font-semibold">{{ step.title }}</span>
+                                <span class="font-medium">{{ step.title }}</span>
                             {% endif %}
-                            <p class="text-gray-600">{{ step.text }}</p>
+                            <p class="text-muted">{{ step.text }}</p>
                         </div>
                     </li>
                 {% endfor %}
@@ -62,4 +69,6 @@
     <turbo-frame id="screen-list" data-controller="refresh" data-refresh-url-value="{{ path('app_screens_list') }}" data-refresh-interval-value="15000">
         {{ include('dashboard/_screen_list.html.twig') }}
     </turbo-frame>
+    <p class="mt-4 text-muted" data-filter-target="empty" hidden>{{ 'No screen matches this search.'|trans }}</p>
+    </div>
 {% endblock %}

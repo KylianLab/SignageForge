@@ -46,6 +46,10 @@ final class PlaylistTest extends FunctionalTestCase
         ]);
         self::assertResponseStatusCodeSame(303);
 
+        // The library says where each media is used.
+        $this->client->request('GET', '/dashboard/media');
+        self::assertSelectorTextContains('main', '1 playlist');
+
         // Assign it to the screen.
         $crawler = $this->client->request('GET', '/dashboard');
         $form = $crawler->filter('form[action$="/playlist"]')->form(['playlist' => (string) $playlist->getId()]);
