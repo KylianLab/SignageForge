@@ -3,8 +3,8 @@
     rule wins, so it is drawn on top. The grey track is the default playlist.
 #}
 {% set colors = ['#5a5ff0', '#0e9f6e', '#d97706', '#db2777', '#0891b2', '#7c3aed'] %}
-{% set today = now|date('N') %}
-{% set now_minute = now|date('G') * 60 + now|date('i') %}
+{% set today = now|date('N', false) %}
+{% set now_minute = now|date('G', false) * 60 + now|date('i', false) %}
 <section class="card mb-6 p-5" aria-label="{{ 'A typical week'|trans }}">
     <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2>{{ 'A typical week'|trans }}</h2>

@@ -197,8 +197,10 @@
 }
 
 /* Widgets over the player content. Sizes follow the shorter side of the
-   screen (vmin), so they read the same on a 1080p TV and a 4K wall. */
+   screen (--u is 1% of it), so they read the same on a 1080p TV and a 4K
+   wall, and in the dashboard's miniature preview. */
 .overlay-layer {
+    --u: 1vmin;
     position: absolute;
     inset: 0;
     pointer-events: none;
@@ -208,37 +210,37 @@
     position: absolute;
     display: flex;
     align-items: center;
-    gap: 1.2vmin;
-    padding: 1.2vmin 2vmin;
-    border-radius: 1.5vmin;
+    gap: calc(var(--u) * 1.2);
+    padding: calc(var(--u) * 1.2) calc(var(--u) * 2);
+    border-radius: calc(var(--u) * 1.5);
     background: rgb(0 0 0 / 0.55);
     color: #fff;
     line-height: 1.1;
-    text-shadow: 0 0.2vmin 0.6vmin rgb(0 0 0 / 0.5);
+    text-shadow: 0 calc(var(--u) * 0.2) calc(var(--u) * 0.6) rgb(0 0 0 / 0.5);
 }
-.overlay-corner.top-left { top: 2.5vmin; left: 2.5vmin; }
-.overlay-corner.top-right { top: 2.5vmin; right: 2.5vmin; text-align: right; }
-.overlay-corner.bottom-left { bottom: 2.5vmin; left: 2.5vmin; }
-.overlay-corner.bottom-right { bottom: 2.5vmin; right: 2.5vmin; text-align: right; }
+.overlay-corner.top-left { top: calc(var(--u) * 2.5); left: calc(var(--u) * 2.5); }
+.overlay-corner.top-right { top: calc(var(--u) * 2.5); right: calc(var(--u) * 2.5); text-align: right; }
+.overlay-corner.bottom-left { bottom: calc(var(--u) * 2.5); left: calc(var(--u) * 2.5); }
+.overlay-corner.bottom-right { bottom: calc(var(--u) * 2.5); right: calc(var(--u) * 2.5); text-align: right; }
 .overlay-layer.has-ticker .overlay-corner.bottom-left,
-.overlay-layer.has-ticker .overlay-corner.bottom-right { bottom: 11vmin; }
-.overlay-clock-time { font-size: 6vmin; font-weight: 600; font-variant-numeric: tabular-nums; }
-.overlay-clock-date { font-size: 2.4vmin; opacity: 0.85; }
-.overlay-weather svg { width: 6vmin; height: 6vmin; }
-.overlay-weather-temp { font-size: 5vmin; font-weight: 600; }
-.overlay-weather-label { font-size: 2.2vmin; opacity: 0.85; }
+.overlay-layer.has-ticker .overlay-corner.bottom-right { bottom: calc(var(--u) * 11); }
+.overlay-clock-time { font-size: calc(var(--u) * 6); font-weight: 600; font-variant-numeric: tabular-nums; }
+.overlay-clock-date { font-size: calc(var(--u) * 2.4); opacity: 0.85; }
+.overlay-weather svg { width: calc(var(--u) * 6); height: calc(var(--u) * 6); }
+.overlay-weather-temp { font-size: calc(var(--u) * 5); font-weight: 600; }
+.overlay-weather-label { font-size: calc(var(--u) * 2.2); opacity: 0.85; }
 .overlay-ticker {
     position: absolute;
     right: 0;
     bottom: 0;
     left: 0;
-    height: 8.5vmin;
+    height: calc(var(--u) * 8.5);
     display: flex;
     align-items: center;
     overflow: hidden;
     background: rgb(0 0 0 / 0.75);
     color: #fff;
-    font-size: 4vmin;
+    font-size: calc(var(--u) * 4);
     font-weight: 500;
 }
 .overlay-ticker-text {
@@ -250,3 +252,18 @@
     from { transform: translateX(0); }
     to { transform: translateX(-100%); }
 }
+
+/* The live preview of the dashboard: the same widgets, at the scale of a
+   miniature screen. Corner widgets can be dragged there. */
+.overlay-preview {
+    position: relative;
+    container-type: size;
+    overflow: hidden;
+    user-select: none;
+    border-radius: 6px;
+    background: #1c2136 center / cover no-repeat;
+    box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--color-line), 0 8px 20px rgb(28 33 54 / 0.15);
+}
+.overlay-preview .overlay-layer { --u: 1cqmin; }
+.overlay-preview.is-editable .overlay-corner { pointer-events: auto; cursor: grab; touch-action: none; }
+.overlay-preview .overlay-corner.is-dragged { cursor: grabbing; outline: 2px dashed #fff; outline-offset: 2px; z-index: 5; }

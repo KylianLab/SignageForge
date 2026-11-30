@@ -7,6 +7,7 @@ namespace App\Controller\Dashboard;
 use App\Entity\Scheduled;
 use App\Entity\Screen;
 use App\Entity\ScreenGroup;
+use App\Service\PlayerConfigBuilder;
 use App\Service\ScreenNotifier;
 use App\Widget\Overlays;
 use App\Widget\WeatherService;
@@ -25,6 +26,7 @@ final class WidgetController extends AbstractDashboardController
         private readonly EntityManagerInterface $em,
         private readonly ScreenNotifier $notifier,
         private readonly WeatherService $weather,
+        private readonly PlayerConfigBuilder $player,
     ) {
     }
 
@@ -40,6 +42,8 @@ final class WidgetController extends AbstractDashboardController
             'positions' => Overlays::POSITIONS,
             'speeds' => array_keys(Overlays::SPEEDS),
             'weather_enabled' => $this->weather->isEnabled(),
+            'now' => $this->player->localNow(),
+            'speed_seconds' => Overlays::SPEEDS,
         ]);
     }
 

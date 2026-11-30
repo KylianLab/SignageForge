@@ -44,6 +44,7 @@ Admin: Admin
 'Bottom left': 'En bas à gauche'
 'Bottom right': 'En bas à droite'
 'Browser language': 'Langue du navigateur'
+Brussels: Bruxelles
 'Change language': 'Changer de langue'
 'Changes reach the screens as soon as you save.': "Les modifications arrivent sur les écrans dès l'enregistrement."
 'Check now': 'Vérifier maintenant'
@@ -75,6 +76,7 @@ Delete: Supprimer
 'Delete playlist': 'Supprimer la playlist'
 Device: Appareil
 Done: Terminé
+'Drag the clock and the weather to a corner. The preview follows what you change; nothing reaches the screens until you save.': "Faites glisser l'horloge et la météo vers un coin. L'aperçu suit vos modifications\_; rien n'arrive sur les écrans tant que vous n'avez pas enregistré."
 'Drag to reorder': 'Glisser pour réordonner'
 Editor: Éditeur
 Email: E-mail
@@ -273,6 +275,7 @@ System: Système
 'The installation failed:': "L'installation a échoué\_:"
 'The password must have at least 8 characters.': 'Le mot de passe doit comporter au moins 8 caractères.'
 'The setup page is now closed. Sign in as %email%, then open /pair on a screen.': "La page d'installation est maintenant fermée. Connectez-vous en tant que %email%, puis ouvrez /pair sur un écran."
+'The temperature shown here is an example.': 'La température affichée ici est un exemple.'
 'The two passwords differ.': 'Les deux mots de passe sont différents.'
 'The weather is turned off on this server (SIGNAGEFORGE_WEATHER=false).': 'La météo est désactivée sur ce serveur (SIGNAGEFORGE_WEATHER=false).'
 'The web server cannot write %file%, so the setup will fail at this step. Make the project folder writable, or use "php bin/console signageforge:install".': "Le serveur web ne peut pas écrire %file%, l'installation échouera donc à cette étape. Rendez le dossier du projet accessible en écriture, ou utilisez «\_php bin/console signageforge:install\_»."
@@ -330,6 +333,7 @@ Weather: Météo
 Wed: Mer
 Weekdays: 'En semaine'
 Weekends: 'Le week-end'
+'What the screen shows over its content.': "Ce que l'écran affiche par-dessus son contenu."
 "What's new": Nouveautés
 'When a display is turned on its side but its device still sends a landscape picture, pick how it is turned and the content is rotated to read upright.': "Quand un écran est monté sur le côté mais que son appareil envoie encore une image en paysage, indiquez comment il est tourné et le contenu pivote pour se lire à l'endroit."
 'When several rules match, the first one wins.': "Quand plusieurs règles correspondent, la première l'emporte."
@@ -337,6 +341,7 @@ Weekends: 'Le week-end'
 Widgets: Widgets
 'Widgets saved.': 'Widgets enregistrés.'
 'You cannot give this role.': 'Vous ne pouvez pas attribuer ce rôle.'
+'Your messages scroll here': 'Vos messages défilent ici'
 'all day': 'toute la journée'
 default: 'par défaut'
 'e.g. K7P2QX': 'par ex. K7P2QX'

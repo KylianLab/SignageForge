@@ -44,6 +44,7 @@ Admin: Beheerder
 'Bottom left': Linksonder
 'Bottom right': Rechtsonder
 'Browser language': 'Taal van de browser'
+Brussels: Brussel
 'Change language': 'Taal wijzigen'
 'Changes reach the screens as soon as you save.': 'Wijzigingen bereiken de schermen zodra u opslaat.'
 'Check now': 'Nu controleren'
@@ -75,6 +76,7 @@ Delete: Verwijderen
 'Delete playlist': 'Afspeellijst verwijderen'
 Device: Toestel
 Done: Klaar
+'Drag the clock and the weather to a corner. The preview follows what you change; nothing reaches the screens until you save.': 'Sleep de klok en het weer naar een hoek. Het voorbeeld volgt uw wijzigingen; er gaat niets naar de schermen tot u opslaat.'
 'Drag to reorder': 'Sleep om te herschikken'
 Editor: Redacteur
 Email: E-mail
@@ -273,6 +275,7 @@ System: Systeem
 'The installation failed:': 'De installatie is mislukt:'
 'The password must have at least 8 characters.': 'Het wachtwoord moet minstens 8 tekens hebben.'
 'The setup page is now closed. Sign in as %email%, then open /pair on a screen.': 'De installatiepagina is nu gesloten. Meld u aan als %email% en open dan /pair op een scherm.'
+'The temperature shown here is an example.': 'De temperatuur die hier staat, is een voorbeeld.'
 'The two passwords differ.': 'De twee wachtwoorden verschillen.'
 'The weather is turned off on this server (SIGNAGEFORGE_WEATHER=false).': 'Het weer staat uit op deze server (SIGNAGEFORGE_WEATHER=false).'
 'The web server cannot write %file%, so the setup will fail at this step. Make the project folder writable, or use "php bin/console signageforge:install".': 'De webserver kan %file% niet schrijven, dus de installatie zal bij deze stap mislukken. Maak de projectmap beschrijfbaar, of gebruik "php bin/console signageforge:install".'
@@ -330,6 +333,7 @@ Weather: Weer
 Wed: Wo
 Weekdays: Weekdagen
 Weekends: Weekends
+'What the screen shows over its content.': 'Wat het scherm boven zijn inhoud toont.'
 "What's new": 'Wat is er nieuw'
 'When a display is turned on its side but its device still sends a landscape picture, pick how it is turned and the content is rotated to read upright.': 'Als een scherm op zijn kant hangt maar het toestel nog een liggend beeld stuurt, kies hoe het gedraaid is en de inhoud wordt rechtop gedraaid.'
 'When several rules match, the first one wins.': 'Als meerdere regels passen, wint de eerste.'
@@ -337,6 +341,7 @@ Weekends: Weekends
 Widgets: Widgets
 'Widgets saved.': 'Widgets opgeslagen.'
 'You cannot give this role.': 'U kunt deze rol niet toekennen.'
+'Your messages scroll here': 'Uw berichten lopen hier voorbij'
 'all day': 'hele dag'
 default: standaard
 'e.g. K7P2QX': 'bv. K7P2QX'
