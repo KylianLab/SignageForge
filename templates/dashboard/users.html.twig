@@ -4,8 +4,8 @@
 {% block page_title %}{{ 'Users'|trans }}{% endblock %}
 
 {% block content %}
-    <h1 class="mb-2 text-2xl font-bold">{{ 'Users'|trans }}</h1>
-    <p class="mb-6 text-sm text-gray-500">
+    <h1 class="mb-1">{{ 'Users'|trans }}</h1>
+    <p class="mb-6 max-w-3xl text-sm text-gray-600">
         {{ 'Viewers see everything; editors also manage media, playlists, schedules and widgets; admins also pair screens, manage groups and users; owners also manage admins and owners.'|trans }}
     </p>
 
@@ -27,7 +27,7 @@
         </form>
     {% endif %}
 
-    <div class="card divide-y divide-gray-100">
+    <div class="card divide-y divide-line">
         {% for member in members %}
             <div class="flex flex-wrap items-center gap-4 p-4">
                 <div class="min-w-0 flex-1">
@@ -47,12 +47,12 @@
                     </form>
                     <form method="post" action="{{ path('app_users_delete', {id: member.id}) }}" data-turbo-confirm="{{ 'Remove %email%?'|trans({'%email%': member.email}) }}">
                         <input type="hidden" name="_token" value="{{ csrf_token('user-' ~ member.id) }}">
-                        <button class="rounded-lg p-2 text-gray-400 hover:bg-red-50 hover:text-red-600" title="{{ 'Remove'|trans }}">
+                        <button class="btn-icon hover:bg-red-50 hover:text-red-700" title="{{ 'Remove'|trans }}">
                             {{ ui.icon('trash') }}<span class="sr-only">{{ 'Remove %email%'|trans({'%email%': member.email}) }}</span>
                         </button>
                     </form>
                 {% else %}
-                    <span class="rounded bg-gray-100 px-2 py-1 text-xs text-gray-600">{{ member.role ? member.role.label|trans : '-' }}</span>
+                    <span class="plate-quiet">{{ member.role ? member.role.label|trans : '-' }}</span>
                 {% endif %}
             </div>
         {% endfor %}

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Dashboard;
 
+use App\Entity\Media;
 use App\Entity\Playlist;
 use App\Entity\Screen;
 use App\Entity\ScreenGroup;
@@ -12,6 +13,7 @@ use App\Repository\PairingSessionRepository;
 use App\Repository\PlaylistRepository;
 use App\Repository\ScreenGroupRepository;
 use App\Repository\ScreenRepository;
+use App\Service\PlayerConfigBuilder;
 use App\Service\ScreenNotifier;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
@@ -30,6 +32,7 @@ final class ScreenController extends AbstractDashboardController
         private readonly PlaylistRepository $playlists,
         private readonly EntityManagerInterface $em,
         private readonly ScreenNotifier $notifier,
+        private readonly PlayerConfigBuilder $player,
     ) {
     }
 
@@ -86,7 +89,8 @@ final class ScreenController extends AbstractDashboardController
         return $this->render('dashboard/screen.html.twig', [
             'screen' => $this->owned($screen),
             'orientations' => Orientation::cases(),
-        ]);
+            'now' => $this->player->localNow(),
+        ] + $this->listData());
     }
 
     /** Name, location and how the display is mounted. */
@@ -146,7 +150,7 @@ final class ScreenController extends AbstractDashboardController
         $this->em->flush();
         $this->notifier->notifyScreen($screen, ScreenNotifier::EVENT_PLAYLIST_CHANGED);
 
-        return $this->seeOther('app_dashboard');
+        return $this->seeOther('app_screens_edit', ['id' => $screen->getId()]);
     }
 
     #[Route('/screens/{id}/delete', name: 'app_screens_delete', requirements: ['id' => Requirement::ULID], methods: ['POST'])]
@@ -167,7 +171,7 @@ final class ScreenController extends AbstractDashboardController
         return $this->seeOther('app_dashboard');
     }
 
-    /** @return array{screens: list<Screen>, playlists: list<Playlist>, groups: list<ScreenGroup>} */
+    /** @return array{screens: list<Screen>, playlists: list<Playlist>, groups: list<ScreenGroup>, now: \DateTimeImmutable, media_count: int} */
     private function listData(): array
     {
         $organization = $this->organization();
@@ -176,6 +180,8 @@ final class ScreenController extends AbstractDashboardController
             'screens' => $this->screens->findBy(['organization' => $organization], ['createdAt' => 'ASC']),
             'playlists' => $this->playlists->findBy(['organization' => $organization], ['name' => 'ASC']),
             'groups' => $this->em->getRepository(ScreenGroup::class)->findBy(['organization' => $organization], ['name' => 'ASC']),
+            'now' => $this->player->localNow(),
+            'media_count' => $this->em->getRepository(Media::class)->count(['organization' => $organization]),
         ];
     }
 }

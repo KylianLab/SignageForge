@@ -60,7 +60,7 @@ final class ScreenSettingsTest extends FunctionalTestCase
 
         $crawler = $this->client->request('GET', '/dashboard/screens/'.$this->screen->getId());
         self::assertResponseIsSuccessful();
-        self::assertCount(0, $crawler->selectButton('Save'));
+        self::assertCount(0, $crawler->filter('form[action$="/screens/'.$this->screen->getId().'"] button'));
         self::assertSelectorExists('#screen-name[disabled]');
 
         $this->client->request('POST', '/dashboard/screens/'.$this->screen->getId(), ['_token' => 'any', 'name' => 'Hacked']);

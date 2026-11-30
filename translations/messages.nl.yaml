@@ -7,6 +7,8 @@
 '%count% file uploaded.|%count% files uploaded.': '%count% bestand geüpload.|%count% bestanden geüpload.'
 '%count% item|%count% items': '%count% item|%count% items'
 '%count% migration(s) pending: run signageforge:upgrade': '%count% migratie(s) in afwachting: voer signageforge:upgrade uit'
+'%count% offline': '%count% offline'
+'%count% online': '%count% online'
 '%count% schedule rule|%count% schedule rules': '%count% planningsregel|%count% planningsregels'
 '%count% screen added to the group.|%count% screens added to the group.': '%count% scherm aan de groep toegevoegd.|%count% schermen aan de groep toegevoegd.'
 '%count% screen|%count% screens': '%count% scherm|%count% schermen'
@@ -19,11 +21,12 @@
 '(now in %name%)': '(nu in %name%)'
 (overnight): '(tot de volgende dag)'
 (you): (u)
-', with a schedule': ', met een planning'
+'A playlist is the list of media a screen plays in a loop.': 'Een afspeellijst is de lijst met media die een scherm in een lus afspeelt.'
 'Add URL': 'URL toevoegen'
 'Add a local account': 'Een lokaal account toevoegen'
 'Add a rule': 'Een regel toevoegen'
 'Add a web page': 'Een webpagina toevoegen'
+'Add media': 'Media toevoegen'
 'Add media from the library.': 'Voeg media toe uit de bibliotheek.'
 'Add rule': 'Regel toevoegen'
 'Add screen': 'Scherm toevoegen'
@@ -50,6 +53,8 @@ Continue: Doorgaan
 'Could not reach GitHub: %error%': 'GitHub is niet bereikbaar: %error%'
 'Could not reach the server': 'De server is niet bereikbaar'
 Create: Aanmaken
+'Create a playlist': 'Een afspeellijst maken'
+'Create one to show the same content on several screens.': 'Maak er een om dezelfde inhoud op meerdere schermen te tonen.'
 'Current temperature and sky, refreshed every 15 minutes (data: Open-Meteo).': 'Huidige temperatuur en bewolking, elke 15 minuten vernieuwd (gegevens: Open-Meteo).'
 Dashboard: Dashboard
 Database: Database
@@ -73,6 +78,7 @@ Email: E-mail
 'Enter a valid email address.': 'Geef een geldig e-mailadres op.'
 'Enter a valid http(s) address.': 'Geef een geldig http(s)-adres op.'
 'Enter full addresses starting with http:// or https://.': 'Geef volledige adressen op die beginnen met http:// of https://.'
+'Enter the code it shows:': 'Voer de code in die verschijnt:'
 'Enter times as HH:MM, for example 08:30.': 'Geef tijden op als UU:MM, bijvoorbeeld 08:30.'
 'Every day': 'Elke dag'
 Fast: Snel
@@ -85,8 +91,8 @@ From: Van
 'Give the group a name.': 'Geef de groep een naam.'
 'Give the playlist a name.': 'Geef de afspeellijst een naam.'
 'Give the screen a name.': 'Geef het scherm een naam.'
+Group: Groep
 'Group name': Groepsnaam
-'Group of %name%': 'Groep van %name%'
 Groups: Groepen
 Health: Status
 Host: Host
@@ -97,6 +103,7 @@ Image: Afbeelding
 'Install %version%': '%version% installeren'
 'Install %version% now? The site shows a maintenance page for a minute; screens keep playing.': '%version% nu installeren? De site toont een minuut lang een onderhoudspagina; de schermen blijven afspelen.'
 'Install Signage Forge': 'Signage Forge installeren'
+'Its screens go back to their own playlist and schedule.': 'De schermen keren terug naar hun eigen afspeellijst en planning.'
 LDAP: LDAP
 Landscape: Liggend
 'Landscape, upside down': 'Liggend, ondersteboven'
@@ -121,6 +128,7 @@ Mon: Ma
 'Move up': Omhoog
 Name: Naam
 'Name (optional)': 'Naam (optioneel)'
+'Name the screen:': 'Geef het scherm een naam:'
 'Never connected': 'Nooit verbonden'
 'New group name': 'Naam van de nieuwe groep'
 'New group, e.g. Lobby screens': 'Nieuwe groep, bv. Schermen inkomhal'
@@ -135,19 +143,24 @@ Name: Naam
 'No playlists yet.': 'Nog geen afspeellijsten.'
 'No release published yet on %repository%.': 'Nog geen release gepubliceerd op %repository%.'
 'No rules: the default playlist always plays.': 'Geen regels: de standaardafspeellijst speelt altijd.'
-'No screens yet.': 'Nog geen schermen.'
+'No screens in this group yet.': 'Nog geen schermen in deze groep.'
 'No screens yet. Open /pair on a display, then ask an admin to add it.': 'Nog geen schermen. Open /pair op een scherm en vraag dan een beheerder om het toe te voegen.'
 'No screens yet. Open /pair on a display, then enter its code above.': 'Nog geen schermen. Open /pair op een scherm en voer de code hierboven in.'
 'No sign-in method is configured. Enable one in your environment (see .env).': 'Er is geen aanmeldmethode ingesteld. Schakel er een in via uw omgeving (zie .env).'
 Normal: Normaal
+Now: Nu
 OR: OF
+Offline: Offline
 'Offline · last seen %date%': 'Offline · laatst gezien %date%'
 'Offline, last seen %date%': 'Offline, laatst gezien %date%'
 'On': Dagen
+'On screen now': 'Nu op het scherm'
+'On the display, open this address in a browser:': 'Open op het scherm dit adres in een browser:'
 'One message per line': 'Eén bericht per regel'
 'One-click update unavailable: %reason%': 'Update met één klik niet beschikbaar: %reason%'
 'One-click updates are off. Set SIGNAGEFORGE_WEB_UPDATES=true to allow them.': 'Updates met één klik staan uit. Stel SIGNAGEFORGE_WEB_UPDATES=true in om ze toe te staan.'
 Online: Online
+'Open /pair on the display, then enter its code here.': 'Open /pair op het scherm en voer de code hier in.'
 'Open /pair on this device to set it up.': 'Open /pair op dit toestel om het in te stellen.'
 'Open the dashboard': 'Het dashboard openen'
 'Open the group': 'De groep openen'
@@ -157,9 +170,9 @@ Online: Online
 'Outside these rules the screens of this group play %playlist% (the default playlist, chosen on the group page).': 'Buiten deze regels spelen de schermen van deze groep %playlist% (de standaardafspeellijst, gekozen op de groepspagina).'
 Owner: Eigenaar
 PHP: PHP
+'Pair a screen': 'Een scherm koppelen'
 'Pair this screen': 'Dit scherm koppelen'
 Paired: 'Gekoppeld op'
-'Pairing code': Koppelcode
 Password: Wachtwoord
 'Password (8 characters or more)': 'Wachtwoord (8 tekens of meer)'
 'Password again': 'Wachtwoord herhalen'
@@ -168,11 +181,9 @@ Password: Wachtwoord
 Place: Plaats
 Play: Afspelen
 'Playing order': Afspeelvolgorde
-'Playlist for %name%': 'Afspeellijst voor %name%'
 'Playlist name': 'Naam van de afspeellijst'
 'Playlist saved.': 'Afspeellijst opgeslagen.'
 Playlists: Afspeellijsten
-Plays: Speelt
 'Plays the group %name%': 'Speelt de groep %name%'
 'Polling: screens check every few seconds. Nothing else to install.': 'Polling: de schermen kijken om de paar seconden na. Niets extra te installeren.'
 Port: Poort
@@ -184,6 +195,7 @@ Preview: Voorbeeld
 'Preview in a new tab': 'Voorbeeld in een nieuw tabblad'
 'Prove you run this server': 'Bewijs dat u deze server beheert'
 'Public address of this site': 'Publiek adres van deze site'
+'Put the media in the order they should play.': 'Zet de media in de volgorde waarin ze moeten spelen.'
 'QR code linking to %url%': 'QR-code naar %url%'
 'Real-time updates': Realtime-updates
 Remove: Verwijderen
@@ -202,17 +214,18 @@ Role: Rol
 Sat: Za
 Save: Opslaan
 Schedule: Planning
-'Schedule of %name%': 'Planning van %name%'
-'Schedule of the group %name%': 'Planning van de groep %name%'
 'Schedule rule added.': 'Planningsregel toegevoegd.'
+'Scheduled now: %name%': 'Nu gepland: %name%'
 'Screen saved.': 'Scherm opgeslagen.'
 Screens: Schermen
+'Screens and playlist': 'Schermen en afspeellijst'
 "Screens in a group show the same content: the group's playlist and schedule.": 'Schermen in een groep tonen dezelfde inhoud: de afspeellijst en planning van de groep.'
 'Screens in this group': 'Schermen in deze groep'
 'Seconds on screen': 'Seconden op het scherm'
 'Seconds on screen (empty = %seconds%s)': 'Seconden op het scherm (leeg = %seconds% s)'
 'Server version': Serverversie
 'Set up': Installatie
+Settings: Instellingen
 'Settings saved to %file%': 'Instellingen opgeslagen in %file%'
 'Setup token': Installatietoken
 'Show the date': 'De datum tonen'
@@ -239,6 +252,7 @@ System: Systeem
 'Test the connection and continue': 'Verbinding testen en doorgaan'
 'The PHP zip extension is missing.': 'De PHP-extensie zip ontbreekt.'
 'The default playlist, unless a schedule rule says otherwise.': 'De standaardafspeellijst, tenzij een planningsregel iets anders zegt.'
+'The device will need to be paired again.': 'Het toestel moet dan opnieuw gekoppeld worden.'
 'The installation failed:': 'De installatie is mislukt:'
 'The password must have at least 8 characters.': 'Het wachtwoord moet minstens 8 tekens hebben.'
 'The setup page is now closed. Sign in as %email%, then open /pair on a screen.': 'De installatiepagina is nu gesloten. Meld u aan als %email% en open dan /pair op een scherm.'
@@ -259,6 +273,7 @@ System: Systeem
 "This screen is in the group %name% and shows the group's widgets. The settings below apply again if it leaves the group.": 'Dit scherm zit in de groep %name% en toont de widgets van de groep. De instellingen hieronder gelden opnieuw als het de groep verlaat.'
 'This screen isn’t paired': 'Dit scherm is niet gekoppeld'
 'This takes a minute. The page reloads on its own. Screens keep playing in the meantime.': 'Dit duurt een minuut. De pagina herlaadt vanzelf. De schermen blijven intussen afspelen.'
+'Three steps to your first screen': 'In drie stappen naar uw eerste scherm'
 Thu: Do
 'Ticker messages': Tickerberichten
 To: Tot
@@ -276,6 +291,7 @@ Upload: Uploaden
 'Upload images / videos': "Afbeeldingen / video's uploaden"
 'Upload limit': Uploadlimiet
 'Upload some in Media.': 'Upload er enkele in Media.'
+'Upload the images and videos to show, or add a web page.': "Upload de afbeeldingen en video's die u wilt tonen, of voeg een webpagina toe."
 Uploading…: Uploaden…
 User: Gebruiker
 Username: Gebruikersnaam
@@ -296,14 +312,11 @@ Weather: Weer
 Wed: Wo
 Weekdays: Weekdagen
 Weekends: Weekends
-'What the group plays': 'Wat de groep speelt'
 "What's new": 'Wat is er nieuw'
 'When a display is turned on its side but its device still sends a landscape picture, pick how it is turned and the content is rotated to read upright.': 'Als een scherm op zijn kant hangt maar het toestel nog een liggend beeld stuurt, kies hoe het gedraaid is en de inhoud wordt rechtop gedraaid.'
 'When several rules match, the first one wins.': 'Als meerdere regels passen, wint de eerste.'
 'Where should Signage Forge keep its data?': 'Waar moet Signage Forge zijn gegevens bewaren?'
 Widgets: Widgets
-'Widgets of %name%': 'Widgets van %name%'
-'Widgets of the group %name%': 'Widgets van de groep %name%'
 'Widgets saved.': 'Widgets opgeslagen.'
 'You cannot give this role.': 'U kunt deze rol niet toekennen.'
 'all day': 'hele dag'
@@ -319,7 +332,6 @@ nothing: niets
 'offline · playing cached content': 'offline · speelt inhoud uit de cache'
 'on': aan
 polling: polling
-'the group': 'de groep'
 unknown: onbekend
 'up to date': up-to-date
 writable: beschrijfbaar

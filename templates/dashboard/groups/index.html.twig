@@ -1,29 +1,30 @@
 {% extends 'dashboard/layout.html.twig' %}
 {% import 'components/icons.html.twig' as ui %}
+{% import 'components/display.html.twig' as tv %}
 
 {% block page_title %}{{ 'Groups'|trans }}{% endblock %}
 
 {% block content %}
-    <h1 class="mb-2 text-2xl font-bold">{{ 'Groups'|trans }}</h1>
-    <p class="mb-6 text-sm text-gray-500">
+    <h1 class="mb-1">{{ 'Groups'|trans }}</h1>
+    <p class="mb-6 max-w-2xl text-sm text-gray-600">
         {{ 'Screens in a group show the same content: the group\'s playlist and schedule.'|trans }}
     </p>
 
     {% if is_granted('ROLE_ADMIN') %}
-        <form method="post" action="{{ path('app_groups_create') }}" class="mb-8 flex gap-3">
+        <form method="post" action="{{ path('app_groups_create') }}" class="mb-6 flex max-w-xl gap-3">
             <input type="hidden" name="_token" value="{{ csrf_token('group-create') }}">
             <input name="name" required maxlength="80" placeholder="{{ 'New group, e.g. Lobby screens'|trans }}" class="input flex-1" aria-label="{{ 'New group name'|trans }}">
             <button class="btn-primary">{{ ui.icon('plus') }} {{ 'Create'|trans }}</button>
         </form>
     {% endif %}
 
-    <div class="grid gap-3">
+    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {% for group in groups %}
             <a href="{{ path('app_groups_edit', {id: group.id}) }}" class="card flex items-center gap-4 p-4 hover:border-brand">
-                {{ ui.icon('group', 'h-5 w-5 text-brand') }}
+                {{ tv.thumb_playlist(group.playlist) }}
                 <div class="min-w-0 flex-1">
-                    <div class="truncate font-medium">{{ group.name }}</div>
-                    <div class="text-xs text-gray-500">
+                    <h2 class="truncate text-lg leading-tight font-semibold">{{ group.name }}</h2>
+                    <div class="text-xs text-gray-600">
                         {{ '%count% screen|%count% screens'|trans({'%count%': group.screens|length}) }}
                         · {{ group.playlist ? group.playlist.name : 'no playlist'|trans }}
                         {% if group.scheduleRules|length %}· {{ '%count% schedule rule|%count% schedule rules'|trans({'%count%': group.scheduleRules|length}) }}{% endif %}
@@ -31,7 +32,7 @@
                 </div>
             </a>
         {% else %}
-            <p class="text-gray-500">{{ 'No groups yet.'|trans }}</p>
+            <p class="text-gray-600 sm:col-span-2">{{ 'No groups yet.'|trans }} {{ 'Create one to show the same content on several screens.'|trans }}</p>
         {% endfor %}
     </div>
 {% endblock %}

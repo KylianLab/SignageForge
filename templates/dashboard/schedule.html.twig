@@ -5,15 +5,10 @@
 
 {% block content %}
     {% set is_group = kind == 'groups' %}
-    <a href="{{ is_group ? path('app_groups_edit', {id: owner.id}) : path('app_screens_edit', {id: owner.id}) }}" class="mb-4 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-800">
-        {{ ui.icon('back') }} {{ owner.name }}
-    </a>
-    <h1 class="mb-2 text-2xl font-bold">
-        {{ (is_group ? 'Schedule of the group %name%' : 'Schedule of %name%')|trans({'%name%': owner.name}) }}
-    </h1>
-    <div class="mb-6 space-y-2 text-sm text-gray-500">
+    {{ include('dashboard/_owner_nav.html.twig', {tab: 'schedule'}) }}
+    <div class="mb-6 max-w-3xl space-y-2 text-sm text-gray-600">
         {% if not is_group and owner.group %}
-            <p class="rounded-lg bg-amber-50 px-3 py-2 text-amber-900">
+            <p class="rounded-md border-l-4 border-amber-400 bg-white px-3 py-2 text-ink">
                 {{ 'This screen is in the group %name% and plays the group\'s schedule. The rules below apply again if it leaves the group.'|trans({'%name%': owner.group.name}) }}
                 <a href="{{ path('app_groups_edit', {id: owner.group.id}) }}" class="underline">{{ 'Open the group'|trans }}</a>
             </p>
@@ -24,24 +19,26 @@
         </p>
     </div>
 
-    <div class="card mb-8 divide-y divide-gray-100">
+    <div class="grid items-start gap-6 lg:grid-cols-[1fr_22rem]">
+    {% set active = owner.scheduleRules|filter(r => r.isActiveAt(now))|first %}
+    <div class="card divide-y divide-line">
         {% for rule in owner.scheduleRules %}
             <div class="flex flex-wrap items-center gap-4 p-4">
-                <span class="w-5 text-center text-xs text-gray-400">{{ loop.index }}</span>
+                <span class="font-sign flex h-6 w-6 shrink-0 items-center justify-center rounded-sm text-sm font-semibold {{ rule == active ? 'bg-signal text-ink' : 'bg-wall text-gray-600' }}">{{ loop.index }}</span>
                 <div class="min-w-0 flex-1">
-                    <div class="font-medium">{{ rule.playlist.name }}</div>
+                    <div class="font-medium">{{ rule.playlist.name }}{% if rule == active %} <span class="plate-live ml-1">{{ 'Now'|trans }}</span>{% endif %}</div>
                     <div class="text-xs text-gray-500">{{ include('dashboard/_schedule_rule.html.twig', {rule: rule}) }}</div>
                 </div>
                 {% if is_granted('ROLE_EDITOR') %}
                     {% if not loop.first %}
                         <form method="post" action="{{ path('app_schedule_up', {kind: kind, id: owner.id, rule: rule.id}) }}">
                             <input type="hidden" name="_token" value="{{ csrf_token('schedule-' ~ owner.id) }}">
-                            <button class="text-gray-400 hover:text-gray-800" title="{{ 'Move up'|trans }}">{{ ui.icon('up') }}<span class="sr-only">{{ 'Move up'|trans }}</span></button>
+                            <button class="btn-icon" title="{{ 'Move up'|trans }}">{{ ui.icon('up') }}<span class="sr-only">{{ 'Move up'|trans }}</span></button>
                         </form>
                     {% endif %}
                     <form method="post" action="{{ path('app_schedule_delete', {kind: kind, id: owner.id, rule: rule.id}) }}">
                         <input type="hidden" name="_token" value="{{ csrf_token('schedule-' ~ owner.id) }}">
-                        <button class="rounded-lg p-2 text-gray-400 hover:bg-red-50 hover:text-red-600" title="{{ 'Remove'|trans }}">{{ ui.icon('trash') }}<span class="sr-only">{{ 'Remove rule'|trans }}</span></button>
+                        <button class="btn-icon hover:bg-red-50 hover:text-red-700" title="{{ 'Remove'|trans }}">{{ ui.icon('trash') }}<span class="sr-only">{{ 'Remove rule'|trans }}</span></button>
                     </form>
                 {% endif %}
             </div>
@@ -51,9 +48,9 @@
     </div>
 
     {% if is_granted('ROLE_EDITOR') %}
-        <form method="post" action="{{ path('app_schedule_add', {kind: kind, id: owner.id}) }}" class="card space-y-4 p-4">
+        <form method="post" action="{{ path('app_schedule_add', {kind: kind, id: owner.id}) }}" class="card space-y-4 p-5">
             <input type="hidden" name="_token" value="{{ csrf_token('schedule-' ~ owner.id) }}">
-            <h2 class="font-semibold">{{ 'Add a rule'|trans }}</h2>
+            <h2 class="text-lg font-semibold">{{ 'Add a rule'|trans }}</h2>
             <div>
                 <label class="label" for="rule-playlist">{{ 'Play'|trans }}</label>
                 <select id="rule-playlist" name="playlist" required class="input">
@@ -64,21 +61,22 @@
             </div>
             <fieldset>
                 <legend class="label">{{ 'On'|trans }}</legend>
-                <div class="flex flex-wrap gap-3">
+                <div class="flex flex-wrap gap-1.5">
                     {% for number, name in day_names %}
-                        <label class="flex items-center gap-1 text-sm">
-                            <input type="checkbox" name="days[]" value="{{ number }}" {{ number <= 5 ? 'checked' }}> {{ name|trans }}
+                        <label class="cursor-pointer rounded-md border border-line px-2.5 py-1.5 text-sm has-[:checked]:border-brand has-[:checked]:bg-brand has-[:checked]:text-white">
+                            <input type="checkbox" name="days[]" value="{{ number }}" class="sr-only" {{ number <= 5 ? 'checked' }}> {{ name|trans }}
                         </label>
                     {% endfor %}
                 </div>
             </fieldset>
             <div class="flex flex-wrap items-end gap-3">
-                <div><label class="label" for="rule-start">{{ 'From'|trans }}</label><input id="rule-start" name="start" type="time" value="08:00" class="input w-32"></div>
-                <div><label class="label" for="rule-end">{{ 'To'|trans }}</label><input id="rule-end" name="end" type="time" value="12:00" class="input w-32"></div>
+                <div><label class="label" for="rule-start">{{ 'From'|trans }}</label><input id="rule-start" name="start" type="time" value="08:00" class="input w-28"></div>
+                <div><label class="label" for="rule-end">{{ 'To'|trans }}</label><input id="rule-end" name="end" type="time" value="12:00" class="input w-28"></div>
                 <label class="flex items-center gap-2 pb-2 text-sm"><input type="checkbox" name="all_day" value="1"> {{ 'All day'|trans }}</label>
             </div>
             <p class="text-xs text-gray-500">{{ 'An end before the start runs overnight, e.g. 22:00 to 06:00.'|trans }}</p>
             <button class="btn-primary">{{ ui.icon('plus') }} {{ 'Add rule'|trans }}</button>
         </form>
     {% endif %}
+    </div>
 {% endblock %}

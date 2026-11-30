@@ -9,6 +9,7 @@ use App\Entity\ScreenGroup;
 use App\Repository\PlaylistRepository;
 use App\Repository\ScreenGroupRepository;
 use App\Repository\ScreenRepository;
+use App\Service\PlayerConfigBuilder;
 use App\Service\ScreenNotifier;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
@@ -32,6 +33,7 @@ final class GroupController extends AbstractDashboardController
         private readonly PlaylistRepository $playlists,
         private readonly EntityManagerInterface $em,
         private readonly ScreenNotifier $notifier,
+        private readonly PlayerConfigBuilder $player,
     ) {
     }
 
@@ -74,6 +76,7 @@ final class GroupController extends AbstractDashboardController
         return $this->render('dashboard/groups/edit.html.twig', [
             'group' => $group,
             'other_screens' => $others,
+            'now' => $this->player->localNow(),
             'playlists' => $this->playlists->findBy(['organization' => $this->organization()], ['name' => 'ASC']),
         ]);
     }

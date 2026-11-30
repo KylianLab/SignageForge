@@ -1,0 +1,29 @@
+{#
+    Top of every page about one screen or one group: where you are, and the
+    three things you can set (settings, schedule, widgets).
+#}
+{% import 'components/icons.html.twig' as ui %}
+{% set is_group = kind == 'groups' %}
+<a href="{{ path(is_group ? 'app_groups' : 'app_dashboard') }}" class="mb-3 inline-flex items-center gap-1 text-sm text-gray-600 hover:text-ink">
+    {{ ui.icon('back') }} {{ (is_group ? 'Groups' : 'Screens')|trans }}
+</a>
+<div class="mb-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+    <h1>{{ owner.name }}</h1>
+    {% if not is_group %}
+        <span class="plate {{ owner.online ? 'bg-green-100 text-green-800' : 'plate-quiet' }}">
+            <span class="h-1.5 w-1.5 rounded-full {{ owner.online ? 'bg-green-600' : 'bg-gray-400' }}"></span>
+            {{ (owner.online ? 'Online' : 'Offline')|trans }}
+        </span>
+    {% endif %}
+</div>
+<nav class="tabs mb-6" aria-label="{{ owner.name }}">
+    <a class="tab" href="{{ path(is_group ? 'app_groups_edit' : 'app_screens_edit', {id: owner.id}) }}" {{ tab == 'settings' ? 'aria-current="page"' }}>
+        {{ ui.icon(is_group ? 'group' : 'monitor') }} {{ (is_group ? 'Screens and playlist' : 'Settings')|trans }}
+    </a>
+    <a class="tab" href="{{ path('app_schedule', {kind: kind, id: owner.id}) }}" {{ tab == 'schedule' ? 'aria-current="page"' }}>
+        {{ ui.icon('calendar') }} {{ 'Schedule'|trans }}{% if owner.scheduleRules|length %} ({{ owner.scheduleRules|length }}){% endif %}
+    </a>
+    <a class="tab" href="{{ path('app_widgets', {kind: kind, id: owner.id}) }}" {{ tab == 'widgets' ? 'aria-current="page"' }}>
+        {{ ui.icon('widgets') }} {{ 'Widgets'|trans }}
+    </a>
+</nav>

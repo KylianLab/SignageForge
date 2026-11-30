@@ -9,6 +9,7 @@ use App\Entity\ScheduleRule;
 use App\Entity\Screen;
 use App\Entity\ScreenGroup;
 use App\Repository\PlaylistRepository;
+use App\Service\PlayerConfigBuilder;
 use App\Service\ScreenNotifier;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
@@ -27,6 +28,7 @@ final class ScheduleController extends AbstractDashboardController
         private readonly PlaylistRepository $playlists,
         private readonly EntityManagerInterface $em,
         private readonly ScreenNotifier $notifier,
+        private readonly PlayerConfigBuilder $player,
     ) {
     }
 
@@ -40,6 +42,7 @@ final class ScheduleController extends AbstractDashboardController
             'kind' => $kind,
             'playlists' => $this->playlists->findBy(['organization' => $this->organization()], ['name' => 'ASC']),
             'day_names' => ScheduleRule::DAY_NAMES,
+            'now' => $this->player->localNow(),
         ]);
     }
 

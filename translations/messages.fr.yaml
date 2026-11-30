@@ -7,6 +7,8 @@
 '%count% file uploaded.|%count% files uploaded.': '%count% fichier envoyé.|%count% fichiers envoyés.'
 '%count% item|%count% items': '%count% élément|%count% éléments'
 '%count% migration(s) pending: run signageforge:upgrade': "%count% migration(s) en attente\_: lancez signageforge:upgrade"
+'%count% offline': '%count% hors ligne'
+'%count% online': '%count% en ligne'
 '%count% schedule rule|%count% schedule rules': '%count% règle de programmation|%count% règles de programmation'
 '%count% screen added to the group.|%count% screens added to the group.': '%count% écran ajouté au groupe.|%count% écrans ajoutés au groupe.'
 '%count% screen|%count% screens': '%count% écran|%count% écrans'
@@ -19,11 +21,12 @@
 '(now in %name%)': '(actuellement dans %name%)'
 (overnight): '(pendant la nuit)'
 (you): (vous)
-', with a schedule': ', avec une programmation'
+'A playlist is the list of media a screen plays in a loop.': "Une playlist est la liste des médias qu'un écran lit en boucle."
 'Add URL': "Ajouter l'URL"
 'Add a local account': 'Ajouter un compte local'
 'Add a rule': 'Ajouter une règle'
 'Add a web page': 'Ajouter une page web'
+'Add media': 'Ajouter des médias'
 'Add media from the library.': 'Ajoutez des médias depuis la bibliothèque.'
 'Add rule': 'Ajouter la règle'
 'Add screen': 'Ajouter un écran'
@@ -50,6 +53,8 @@ Continue: Continuer
 'Could not reach GitHub: %error%': "GitHub injoignable\_: %error%"
 'Could not reach the server': 'Serveur injoignable'
 Create: Créer
+'Create a playlist': 'Créer une playlist'
+'Create one to show the same content on several screens.': 'Créez-en un pour afficher le même contenu sur plusieurs écrans.'
 'Current temperature and sky, refreshed every 15 minutes (data: Open-Meteo).': "Température et ciel actuels, mis à jour toutes les 15 minutes (données\_: Open-Meteo)."
 Dashboard: 'Tableau de bord'
 Database: 'Base de données'
@@ -73,6 +78,7 @@ Email: E-mail
 'Enter a valid email address.': 'Saisissez une adresse e-mail valide.'
 'Enter a valid http(s) address.': 'Saisissez une adresse http(s) valide.'
 'Enter full addresses starting with http:// or https://.': 'Saisissez des adresses complètes commençant par http:// ou https://.'
+'Enter the code it shows:': "Saisissez le code qui s'affiche\_:"
 'Enter times as HH:MM, for example 08:30.': 'Saisissez les heures au format HH:MM, par exemple 08:30.'
 'Every day': 'Tous les jours'
 Fast: Rapide
@@ -85,8 +91,8 @@ From: De
 'Give the group a name.': 'Donnez un nom au groupe.'
 'Give the playlist a name.': 'Donnez un nom à la playlist.'
 'Give the screen a name.': "Donnez un nom à l'écran."
+Group: Groupe
 'Group name': 'Nom du groupe'
-'Group of %name%': "Groupe de l'écran %name%"
 Groups: Groupes
 Health: État
 Host: Hôte
@@ -97,6 +103,7 @@ Image: Image
 'Install %version%': 'Installer %version%'
 'Install %version% now? The site shows a maintenance page for a minute; screens keep playing.': "Installer %version% maintenant\_? Le site affiche une page de maintenance pendant une minute\_; les écrans continuent leur lecture."
 'Install Signage Forge': 'Installer Signage Forge'
+'Its screens go back to their own playlist and schedule.': 'Ses écrans reviennent à leur propre playlist et programmation.'
 LDAP: LDAP
 Landscape: Paysage
 'Landscape, upside down': "Paysage, à l'envers"
@@ -121,6 +128,7 @@ Mon: Lun
 'Move up': Monter
 Name: Nom
 'Name (optional)': 'Nom (facultatif)'
+'Name the screen:': "Donnez un nom à l'écran\_:"
 'Never connected': 'Jamais connecté'
 'New group name': 'Nom du nouveau groupe'
 'New group, e.g. Lobby screens': 'Nouveau groupe, par ex. Écrans du hall'
@@ -135,19 +143,24 @@ Name: Nom
 'No playlists yet.': "Aucune playlist pour l'instant."
 'No release published yet on %repository%.': "Aucune version publiée pour l'instant sur %repository%."
 'No rules: the default playlist always plays.': "Aucune règle\_: la playlist par défaut est toujours lue."
-'No screens yet.': "Aucun écran pour l'instant."
+'No screens in this group yet.': "Aucun écran dans ce groupe pour l'instant."
 'No screens yet. Open /pair on a display, then ask an admin to add it.': "Aucun écran pour l'instant. Ouvrez /pair sur un écran, puis demandez à un administrateur de l'ajouter."
 'No screens yet. Open /pair on a display, then enter its code above.': "Aucun écran pour l'instant. Ouvrez /pair sur un écran, puis saisissez son code ci-dessus."
 'No sign-in method is configured. Enable one in your environment (see .env).': "Aucune méthode de connexion n'est configurée. Activez-en une dans votre environnement (voir .env)."
 Normal: Normale
+Now: 'En ce moment'
 OR: OU
+Offline: 'Hors ligne'
 'Offline · last seen %date%': 'Hors ligne · vu pour la dernière fois %date%'
 'Offline, last seen %date%': 'Hors ligne, vu pour la dernière fois %date%'
 'On': Jours
+'On screen now': "À l'écran en ce moment"
+'On the display, open this address in a browser:': "Sur l'écran, ouvrez cette adresse dans un navigateur\_:"
 'One message per line': 'Un message par ligne'
 'One-click update unavailable: %reason%': "Mise à jour en un clic indisponible\_: %reason%"
 'One-click updates are off. Set SIGNAGEFORGE_WEB_UPDATES=true to allow them.': 'Les mises à jour en un clic sont désactivées. Définissez SIGNAGEFORGE_WEB_UPDATES=true pour les autoriser.'
 Online: 'En ligne'
+'Open /pair on the display, then enter its code here.': "Ouvrez /pair sur l'écran, puis saisissez son code ici."
 'Open /pair on this device to set it up.': 'Ouvrez /pair sur cet appareil pour le configurer.'
 'Open the dashboard': 'Ouvrir le tableau de bord'
 'Open the group': 'Ouvrir le groupe'
@@ -157,9 +170,9 @@ Online: 'En ligne'
 'Outside these rules the screens of this group play %playlist% (the default playlist, chosen on the group page).': 'En dehors de ces règles, les écrans de ce groupe lisent %playlist% (la playlist par défaut, choisie sur la page du groupe).'
 Owner: Propriétaire
 PHP: PHP
+'Pair a screen': 'Associer un écran'
 'Pair this screen': 'Associer cet écran'
 Paired: 'Associé le'
-'Pairing code': "Code d'association"
 Password: 'Mot de passe'
 'Password (8 characters or more)': 'Mot de passe (8 caractères ou plus)'
 'Password again': 'Confirmer le mot de passe'
@@ -168,11 +181,9 @@ Password: 'Mot de passe'
 Place: Lieu
 Play: Lire
 'Playing order': 'Ordre de lecture'
-'Playlist for %name%': "Playlist de l'écran %name%"
 'Playlist name': 'Nom de la playlist'
 'Playlist saved.': 'Playlist enregistrée.'
 Playlists: Playlists
-Plays: Lecture
 'Plays the group %name%': 'Lit le groupe %name%'
 'Polling: screens check every few seconds. Nothing else to install.': "Interrogation périodique\_: les écrans vérifient toutes les quelques secondes. Rien d'autre à installer."
 Port: Port
@@ -184,6 +195,7 @@ Preview: Aperçu
 'Preview in a new tab': 'Aperçu dans un nouvel onglet'
 'Prove you run this server': 'Prouvez que vous gérez ce serveur'
 'Public address of this site': 'Adresse publique de ce site'
+'Put the media in the order they should play.': "Rangez les médias dans l'ordre de lecture."
 'QR code linking to %url%': 'QR code menant à %url%'
 'Real-time updates': 'Mises à jour en temps réel'
 Remove: Retirer
@@ -202,17 +214,18 @@ Role: Rôle
 Sat: Sam
 Save: Enregistrer
 Schedule: Programmation
-'Schedule of %name%': "Programmation de l'écran %name%"
-'Schedule of the group %name%': 'Programmation du groupe %name%'
 'Schedule rule added.': 'Règle de programmation ajoutée.'
+'Scheduled now: %name%': "Programmé en ce moment\_: %name%"
 'Screen saved.': 'Écran enregistré.'
 Screens: Écrans
+'Screens and playlist': 'Écrans et playlist'
 "Screens in a group show the same content: the group's playlist and schedule.": "Les écrans d'un groupe affichent le même contenu\_: la playlist et la programmation du groupe."
 'Screens in this group': 'Écrans de ce groupe'
 'Seconds on screen': "Secondes à l'écran"
 'Seconds on screen (empty = %seconds%s)': "Secondes à l'écran (vide = %seconds% s)"
 'Server version': 'Version du serveur'
 'Set up': Installation
+Settings: Réglages
 'Settings saved to %file%': 'Paramètres enregistrés dans %file%'
 'Setup token': "Jeton d'installation"
 'Show the date': 'Afficher la date'
@@ -239,6 +252,7 @@ System: Système
 'Test the connection and continue': 'Tester la connexion et continuer'
 'The PHP zip extension is missing.': "L'extension PHP zip est absente."
 'The default playlist, unless a schedule rule says otherwise.': 'La playlist par défaut, sauf si une règle de programmation en décide autrement.'
+'The device will need to be paired again.': "L'appareil devra être associé à nouveau."
 'The installation failed:': "L'installation a échoué\_:"
 'The password must have at least 8 characters.': 'Le mot de passe doit comporter au moins 8 caractères.'
 'The setup page is now closed. Sign in as %email%, then open /pair on a screen.': "La page d'installation est maintenant fermée. Connectez-vous en tant que %email%, puis ouvrez /pair sur un écran."
@@ -259,6 +273,7 @@ System: Système
 "This screen is in the group %name% and shows the group's widgets. The settings below apply again if it leaves the group.": "Cet écran fait partie du groupe %name% et affiche les widgets du groupe. Les réglages ci-dessous s'appliquent à nouveau s'il quitte le groupe."
 'This screen isn’t paired': 'Cet écran n’est pas associé'
 'This takes a minute. The page reloads on its own. Screens keep playing in the meantime.': 'Cela prend une minute. La page se recharge toute seule. Les écrans continuent leur lecture en attendant.'
+'Three steps to your first screen': "Trois étapes jusqu'à votre premier écran"
 Thu: Jeu
 'Ticker messages': 'Messages du bandeau'
 To: À
@@ -276,6 +291,7 @@ Upload: Envoyer
 'Upload images / videos': 'Envoyer des images / vidéos'
 'Upload limit': "Limite d'envoi"
 'Upload some in Media.': 'Envoyez-en dans Médias.'
+'Upload the images and videos to show, or add a web page.': 'Envoyez les images et vidéos à afficher, ou ajoutez une page web.'
 Uploading…: Envoi…
 User: Utilisateur
 Username: "Nom d'utilisateur"
@@ -296,14 +312,11 @@ Weather: Météo
 Wed: Mer
 Weekdays: 'En semaine'
 Weekends: 'Le week-end'
-'What the group plays': 'Ce que lit le groupe'
 "What's new": Nouveautés
 'When a display is turned on its side but its device still sends a landscape picture, pick how it is turned and the content is rotated to read upright.': "Quand un écran est monté sur le côté mais que son appareil envoie encore une image en paysage, indiquez comment il est tourné et le contenu pivote pour se lire à l'endroit."
 'When several rules match, the first one wins.': "Quand plusieurs règles correspondent, la première l'emporte."
 'Where should Signage Forge keep its data?': "Où Signage Forge doit-il stocker ses données\_?"
 Widgets: Widgets
-'Widgets of %name%': "Widgets de l'écran %name%"
-'Widgets of the group %name%': 'Widgets du groupe %name%'
 'Widgets saved.': 'Widgets enregistrés.'
 'You cannot give this role.': 'Vous ne pouvez pas attribuer ce rôle.'
 'all day': 'toute la journée'
@@ -319,7 +332,6 @@ nothing: rien
 'offline · playing cached content': 'hors ligne · lecture du contenu en cache'
 'on': activée
 polling: 'interrogation périodique'
-'the group': 'le groupe'
 unknown: inconnu
 'up to date': 'à jour'
 writable: 'accessible en écriture'

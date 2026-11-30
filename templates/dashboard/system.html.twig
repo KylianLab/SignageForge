@@ -4,12 +4,12 @@
 {% block page_title %}{{ 'System'|trans }}{% endblock %}
 
 {% block content %}
-    <h1 class="mb-6 text-2xl font-bold">{{ 'System'|trans }}</h1>
+    <h1 class="mb-6">{{ 'System'|trans }}</h1>
 
     <section class="card mb-8 space-y-4 p-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h2 class="font-semibold">{{ 'Version %version%'|trans({'%version%': version}) }}</h2>
+                <h2 class="text-xl font-semibold">{{ 'Version %version%'|trans({'%version%': version}) }}</h2>
                 {% if not checks_enabled %}
                     <p class="text-sm text-gray-500">{{ 'Update checks are off (SIGNAGEFORGE_UPDATE_REPOSITORY is empty).'|trans }}</p>
                 {% elseif check_error %}
@@ -52,7 +52,7 @@
                         <p class="text-amber-700">{{ 'This release has no ready-to-install package.'|trans }}</p>
                     {% endif %}
                     <p class="text-gray-600">{{ 'To update, run on the server:'|trans }}</p>
-                    <pre class="overflow-x-auto rounded-lg bg-gray-100 px-3 py-2 text-xs">php bin/console signageforge:self-update</pre>
+                    <pre class="overflow-x-auto rounded-md bg-ink px-3 py-2 text-xs text-white">php bin/console signageforge:self-update</pre>
                     <p class="text-xs text-gray-500">{{ 'Or with git:'|trans }} <code>git pull</code>, <code>composer install --no-dev -o</code>, <code>php bin/console signageforge:upgrade</code></p>
                 </div>
             {% endif %}
@@ -62,7 +62,7 @@
             <div data-controller="update-status"
                  data-update-status-url-value="{{ path('app_system_update_status') }}"
                  data-update-status-state-value="{{ status.state }}"
-                 class="rounded-lg border border-gray-200 p-3">
+                 class="rounded-lg border border-line p-3">
                 <p class="mb-2 text-sm font-medium" data-update-status-target="title">
                     {{ {running: 'Update in progress…', done: 'Last update finished', failed: 'Last update failed'}[status.state]|default(status.state)|trans }}
                     {% if status.version %}({{ status.version }}){% endif %}
@@ -74,13 +74,13 @@
         {% endif %}
     </section>
 
-    <section class="card divide-y divide-gray-100">
-        <h2 class="p-4 font-semibold">{{ 'Health'|trans }}</h2>
+    <section class="card divide-y divide-line">
+        <h2 class="p-4 text-lg font-semibold">{{ 'Health'|trans }}</h2>
         {% for check in health %}
             <div class="flex items-center justify-between gap-4 px-4 py-3 text-sm">
                 <span class="text-gray-600">{{ check.label|trans }}</span>
                 <span class="flex items-center gap-2 {{ check.ok ? 'text-gray-900' : 'text-amber-700' }}">
-                    <span class="h-2 w-2 rounded-full {{ check.ok ? 'bg-green-500' : 'bg-amber-500' }}" aria-hidden="true"></span>
+                    <span class="h-2 w-2 rounded-full {{ check.ok ? 'bg-green-600' : 'bg-amber-500' }}" aria-hidden="true"></span>
                     {{ check.value|trans }}
                 </span>
             </div>

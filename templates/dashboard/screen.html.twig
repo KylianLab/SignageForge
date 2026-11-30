@@ -4,20 +4,13 @@
 {% block page_title %}{{ screen.name }}{% endblock %}
 
 {% block content %}
-    <a href="{{ path('app_dashboard') }}" class="mb-4 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-800">
-        {{ ui.icon('back') }} {{ 'Screens'|trans }}
-    </a>
-    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 class="text-2xl font-bold">{{ screen.name }}</h1>
-        <div class="flex gap-2">
-            {% if not screen.group %}
-                <a href="{{ path('app_schedule', {kind: 'screens', id: screen.id}) }}" class="btn-secondary">{{ ui.icon('calendar') }} {{ 'Schedule'|trans }}</a>
-            {% endif %}
-            <a href="{{ path('app_widgets', {kind: 'screens', id: screen.id}) }}" class="btn-secondary">{{ ui.icon('widgets') }} {{ 'Widgets'|trans }}</a>
-        </div>
-    </div>
+    {% import 'components/display.html.twig' as tv %}
+    {{ include('dashboard/_owner_nav.html.twig', {owner: screen, kind: 'screens', tab: 'settings'}) }}
+    {% set playing = screen.playlistAt(now) %}
 
-    <form method="post" action="{{ path('app_screens_update', {id: screen.id}) }}" class="card mb-6 space-y-4 p-5">
+    <div class="grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
+    <div class="space-y-6">
+    <form method="post" action="{{ path('app_screens_update', {id: screen.id}) }}" class="card space-y-5 p-5">
         <input type="hidden" name="_token" value="{{ csrf_token('screen-' ~ screen.id) }}">
         {% set readonly = not is_granted('ROLE_ADMIN') %}
         <div class="grid gap-4 sm:grid-cols-2">
@@ -57,29 +50,89 @@
         {% endif %}
     </form>
 
-    <section class="card divide-y divide-gray-100 text-sm">
-        <div class="flex justify-between gap-4 px-4 py-3">
-            <span class="text-gray-500">{{ 'Status'|trans }}</span>
-            <span>
-                {% if screen.online %}
-                    {{ 'Online'|trans }}
-                {% elseif screen.lastSeenAt %}
-                    {{ 'Offline, last seen %date%'|trans({'%date%': screen.lastSeenAt|date('Y-m-d H:i')}) }}
-                {% else %}
-                    {{ 'Never connected'|trans }}
-                {% endif %}
-            </span>
-        </div>
-        <div class="flex justify-between gap-4 px-4 py-3"><span class="text-gray-500">{{ 'Plays'|trans }}</span>
-            <span>
+    {% if is_granted('ROLE_ADMIN') %}
+        <section class="card flex flex-wrap items-center justify-between gap-3 p-5">
+            <div class="text-sm">
+                <h2 class="text-base font-semibold">{{ 'Remove screen'|trans }}</h2>
+                <p class="text-gray-600">{{ 'The device will need to be paired again.'|trans }}</p>
+            </div>
+            <form method="post" action="{{ path('app_screens_delete', {id: screen.id}) }}"
+                  data-turbo-confirm="{{ 'Remove %name%? The device will need to be paired again.'|trans({'%name%': screen.name}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('screen-' ~ screen.id) }}">
+                <button class="btn-danger">{{ ui.icon('trash') }} {{ 'Remove %name%'|trans({'%name%': screen.name}) }}</button>
+            </form>
+        </section>
+    {% endif %}
+    </div>
+
+    <aside class="space-y-6">
+        <section class="card">
+            <div class="display-stage">
+                {{ tv.display(playing, screen.orientation.rotation in [90, 270], not screen.online, screen.online ? null : (screen.lastSeenAt ? 'Offline'|trans : 'Never connected'|trans)) }}
+            </div>
+            <div class="space-y-3 p-4 text-sm">
+                <div>
+                    <div class="label">{{ 'On screen now'|trans }}</div>
+                    {% if playing %}
+                        <a href="{{ path('app_playlists_edit', {id: playing.id}) }}" class="plate-live">{{ playing.name }}</a>
+                    {% else %}
+                        <span class="text-gray-600">{{ 'nothing'|trans }}</span>
+                    {% endif %}
+                </div>
                 {% if screen.group %}
-                    {{ 'the group'|trans }} <a href="{{ path('app_groups_edit', {id: screen.group.id}) }}" class="text-brand hover:underline">{{ screen.group.name }}</a>
+                    <p>{{ 'Plays the group %name%'|trans({'%name%': screen.group.name}) }}.
+                        <a href="{{ path('app_groups_edit', {id: screen.group.id}) }}" class="underline underline-offset-4">{{ 'Open the group'|trans }}</a>
+                    </p>
+                {% elseif is_granted('ROLE_EDITOR') %}
+                    <form method="post" action="{{ path('app_screens_playlist', {id: screen.id}) }}" data-controller="autosubmit">
+                        <input type="hidden" name="_token" value="{{ csrf_token('screen-' ~ screen.id) }}">
+                        <label class="label" for="screen-playlist">{{ 'Default playlist'|trans }}</label>
+                        <select id="screen-playlist" name="playlist" class="input" data-action="autosubmit#submit">
+                            <option value="">{{ 'No playlist'|trans }}</option>
+                            {% for playlist in playlists %}
+                                <option value="{{ playlist.id }}" {{ screen.playlist and screen.playlist.id == playlist.id ? 'selected' }}>{{ playlist.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <noscript><button class="btn-secondary mt-1">{{ 'Save'|trans }}</button></noscript>
+                    </form>
                 {% else %}
-                    {{ screen.playlist ? screen.playlist.name : 'no playlist'|trans }}{% if screen.scheduleRules|length %}{{ ', with a schedule'|trans }}{% endif %}
+                    <div><div class="label">{{ 'Default playlist'|trans }}</div>{{ screen.playlist ? screen.playlist.name : 'No playlist'|trans }}</div>
                 {% endif %}
-            </span>
-        </div>
-        <div class="flex justify-between gap-4 px-4 py-3"><span class="text-gray-500">{{ 'Device'|trans }}</span><span class="truncate text-right text-xs text-gray-500" title="{{ screen.userAgent }}">{{ screen.userAgent ?? '-' }}</span></div>
-        <div class="flex justify-between gap-4 px-4 py-3"><span class="text-gray-500">{{ 'Paired'|trans }}</span><span>{{ screen.createdAt|date('Y-m-d') }}</span></div>
-    </section>
+                {% if is_granted('ROLE_ADMIN') and groups is not empty %}
+                    <form method="post" action="{{ path('app_screens_group', {id: screen.id}) }}" data-controller="autosubmit">
+                        <input type="hidden" name="_token" value="{{ csrf_token('screen-' ~ screen.id) }}">
+                        <label class="label" for="screen-group">{{ 'Group'|trans }}</label>
+                        <select id="screen-group" name="group" class="input" data-action="autosubmit#submit">
+                            <option value="">{{ 'No group'|trans }}</option>
+                            {% for group in groups %}
+                                <option value="{{ group.id }}" {{ screen.group and screen.group.id == group.id ? 'selected' }}>{{ group.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <noscript><button class="btn-secondary mt-1">{{ 'Save'|trans }}</button></noscript>
+                    </form>
+                {% endif %}
+                <a href="{{ path('app_player', {token: screen.deviceToken}) }}" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full" data-turbo="false">
+                    {{ ui.icon('external') }} {{ 'Preview in a new tab'|trans }}
+                </a>
+            </div>
+        </section>
+
+        <dl class="card divide-y divide-line text-sm">
+            <div class="flex justify-between gap-4 px-4 py-3">
+                <dt class="text-gray-600">{{ 'Status'|trans }}</dt>
+                <dd class="text-right">
+                    {% if screen.online %}
+                        {{ 'Online'|trans }}
+                    {% elseif screen.lastSeenAt %}
+                        {{ 'Offline, last seen %date%'|trans({'%date%': screen.lastSeenAt|date('Y-m-d H:i')}) }}
+                    {% else %}
+                        {{ 'Never connected'|trans }}
+                    {% endif %}
+                </dd>
+            </div>
+            <div class="flex justify-between gap-4 px-4 py-3"><dt class="text-gray-600">{{ 'Paired'|trans }}</dt><dd>{{ screen.createdAt|date('Y-m-d') }}</dd></div>
+            <div class="px-4 py-3"><dt class="text-gray-600">{{ 'Device'|trans }}</dt><dd class="mt-1 text-xs break-words text-gray-600">{{ screen.userAgent ?? '-' }}</dd></div>
+        </dl>
+    </aside>
+    </div>
 {% endblock %}

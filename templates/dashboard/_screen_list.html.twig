@@ -1,77 +1,85 @@
 {% import 'components/icons.html.twig' as ui %}
+{% import 'components/display.html.twig' as tv %}
 <turbo-frame id="screen-list">
-    <div class="grid gap-3">
+    {% if screens is not empty %}
+        {% set online_count = screens|filter(s => s.online)|length %}
+        <p class="mb-4 flex flex-wrap gap-2 text-sm">
+            {% if online_count %}
+                <span class="plate bg-green-100 text-green-800"><span class="h-1.5 w-1.5 rounded-full bg-green-600"></span> {{ '%count% online'|trans({'%count%': online_count}) }}</span>
+            {% endif %}
+            {% if screens|length > online_count %}
+                <span class="plate plate-quiet"><span class="h-1.5 w-1.5 rounded-full bg-gray-400"></span> {{ '%count% offline'|trans({'%count%': screens|length - online_count}) }}</span>
+            {% endif %}
+        </p>
+    {% endif %}
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(19rem,1fr))] gap-5">
         {% for screen in screens %}
             {% set online = screen.online %}
-            <div class="card flex flex-wrap items-center gap-4 p-4">
-                <span class="h-3 w-3 shrink-0 rounded-full {{ online ? 'bg-green-500' : 'bg-gray-300' }}" aria-hidden="true"></span>
-                <div class="min-w-0 flex-1">
-                    <a href="{{ path('app_screens_edit', {id: screen.id}) }}" data-turbo-frame="_top" class="block truncate font-medium hover:text-brand">{{ screen.name }}</a>
-                    <div class="text-xs text-gray-500">
-                        {% if screen.location %}{{ screen.location }} · {% endif %}
-                        {% if screen.orientation.rotation %}{{ screen.orientation.rotation }}° · {% endif %}
-                        {% if online %}
-                            {{ 'Online'|trans }}
-                        {% elseif screen.lastSeenAt %}
-                            {{ 'Offline · last seen %date%'|trans({'%date%': screen.lastSeenAt|date('Y-m-d H:i')}) }}
+            {% set playing = screen.playlistAt(now) %}
+            {% set default = screen.group ? screen.group.playlist : screen.playlist %}
+            <article class="card flex flex-col">
+                <a href="{{ path('app_screens_edit', {id: screen.id}) }}" data-turbo-frame="_top" class="display-stage" tabindex="-1">
+                    {{ tv.display(playing, screen.orientation.rotation in [90, 270], not online, online ? null : (screen.lastSeenAt ? 'Offline'|trans : 'Never connected'|trans)) }}
+                </a>
+                <div class="flex flex-1 flex-col gap-3 p-4">
+                    <div>
+                        <h2 class="flex items-center gap-2 text-lg leading-tight font-semibold">
+                            <span class="h-2 w-2 shrink-0 rounded-full {{ online ? 'bg-green-600' : 'bg-gray-400' }}" aria-hidden="true"></span>
+                            <a href="{{ path('app_screens_edit', {id: screen.id}) }}" data-turbo-frame="_top" class="truncate hover:text-brand">{{ screen.name }}</a>
+                        </h2>
+                        <p class="mt-0.5 text-xs text-gray-600">
+                            {% if screen.location %}{{ screen.location }} · {% endif %}
+                            {% if screen.orientation.rotation %}{{ screen.orientation.rotation }}° · {% endif %}
+                            {% if online %}
+                                {{ 'Online'|trans }}
+                            {% elseif screen.lastSeenAt %}
+                                {{ 'Offline · last seen %date%'|trans({'%date%': screen.lastSeenAt|date('Y-m-d H:i')}) }}
+                            {% else %}
+                                {{ 'Waiting for the screen to connect'|trans }}
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <div class="text-sm">
+                        {% if screen.group %}
+                            <a href="{{ path('app_groups_edit', {id: screen.group.id}) }}" data-turbo-frame="_top" class="inline-flex items-center gap-1.5 text-ink underline decoration-line underline-offset-4 hover:decoration-brand">
+                                {{ ui.icon('group') }} {{ 'Plays the group %name%'|trans({'%name%': screen.group.name}) }}
+                            </a>
+                        {% elseif is_granted('ROLE_EDITOR') %}
+                            <form method="post" action="{{ path('app_screens_playlist', {id: screen.id}) }}" data-controller="autosubmit" data-turbo-frame="_top">
+                                <input type="hidden" name="_token" value="{{ csrf_token('screen-' ~ screen.id) }}">
+                                <label class="label" for="playlist-{{ screen.id }}">{{ 'Default playlist'|trans }}<span class="sr-only"> · {{ screen.name }}</span></label>
+                                <select id="playlist-{{ screen.id }}" name="playlist" class="input" data-action="autosubmit#submit">
+                                    <option value="">{{ 'No playlist'|trans }}</option>
+                                    {% for playlist in playlists %}
+                                        <option value="{{ playlist.id }}" {{ screen.playlist and screen.playlist.id == playlist.id ? 'selected' }}>{{ playlist.name }}</option>
+                                    {% endfor %}
+                                </select>
+                                <noscript><button class="btn-secondary mt-1">{{ 'Save'|trans }}</button></noscript>
+                            </form>
                         {% else %}
-                            {{ 'Waiting for the screen to connect'|trans }}
+                            <span class="text-gray-600">{{ screen.playlist ? screen.playlist.name : 'No playlist'|trans }}</span>
+                        {% endif %}
+                        {% if playing and (not default or playing.id != default.id) %}
+                            <p class="mt-2"><span class="plate-live">{{ ui.icon('calendar', 'h-3 w-3') }} {{ 'Scheduled now: %name%'|trans({'%name%': playing.name}) }}</span></p>
                         {% endif %}
                     </div>
+
+                    <div class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line pt-3 text-sm">
+                        <a href="{{ path('app_screens_edit', {id: screen.id}) }}" data-turbo-frame="_top" class="hover:text-brand">{{ 'Settings'|trans }}</a>
+                        <a href="{{ path('app_schedule', {kind: 'screens', id: screen.id}) }}" data-turbo-frame="_top" class="hover:text-brand">
+                            {{ 'Schedule'|trans }}{% if screen.scheduleRules|length %} ({{ screen.scheduleRules|length }}){% endif %}
+                        </a>
+                        <a href="{{ path('app_widgets', {kind: 'screens', id: screen.id}) }}" data-turbo-frame="_top" class="hover:text-brand">{{ 'Widgets'|trans }}</a>
+                        <a href="{{ path('app_player', {token: screen.deviceToken}) }}" target="_blank" rel="noopener noreferrer"
+                           title="{{ 'Preview in a new tab'|trans }}" class="ml-auto inline-flex items-center gap-1 hover:text-brand" data-turbo="false">
+                            {{ ui.icon('external') }} {{ 'Preview'|trans }}
+                        </a>
+                    </div>
                 </div>
-                {% if is_granted('ROLE_ADMIN') and groups is not empty %}
-                    <form method="post" action="{{ path('app_screens_group', {id: screen.id}) }}" data-controller="autosubmit" data-turbo-frame="_top">
-                        <input type="hidden" name="_token" value="{{ csrf_token('screen-' ~ screen.id) }}">
-                        <label class="sr-only" for="group-{{ screen.id }}">{{ 'Group of %name%'|trans({'%name%': screen.name}) }}</label>
-                        <select id="group-{{ screen.id }}" name="group" class="input w-auto" data-action="autosubmit#submit">
-                            <option value="">{{ 'No group'|trans }}</option>
-                            {% for group in groups %}
-                                <option value="{{ group.id }}" {{ screen.group and screen.group.id == group.id ? 'selected' }}>{{ group.name }}</option>
-                            {% endfor %}
-                        </select>
-                        <noscript><button class="btn-secondary">{{ 'Save'|trans }}</button></noscript>
-                    </form>
-                {% endif %}
-                {% if screen.group %}
-                    <a href="{{ path('app_groups_edit', {id: screen.group.id}) }}" data-turbo-frame="_top" class="text-sm text-gray-600 hover:text-brand">
-                        {{ 'Plays the group %name%'|trans({'%name%': screen.group.name}) }}
-                    </a>
-                {% elseif is_granted('ROLE_EDITOR') %}
-                <form method="post" action="{{ path('app_screens_playlist', {id: screen.id}) }}" data-controller="autosubmit" data-turbo-frame="_top">
-                    <input type="hidden" name="_token" value="{{ csrf_token('screen-' ~ screen.id) }}">
-                    <label class="sr-only" for="playlist-{{ screen.id }}">{{ 'Playlist for %name%'|trans({'%name%': screen.name}) }}</label>
-                    <select id="playlist-{{ screen.id }}" name="playlist" class="input w-auto" data-action="autosubmit#submit">
-                        <option value="">{{ 'No playlist'|trans }}</option>
-                        {% for playlist in playlists %}
-                            <option value="{{ playlist.id }}" {{ screen.playlist and screen.playlist.id == playlist.id ? 'selected' }}>{{ playlist.name }}</option>
-                        {% endfor %}
-                    </select>
-                    <noscript><button class="btn-secondary">{{ 'Save'|trans }}</button></noscript>
-                </form>
-                {% else %}
-                    <span class="text-sm text-gray-600">{{ screen.playlist ? screen.playlist.name : 'No playlist'|trans }}</span>
-                {% endif %}
-                {% if not screen.group %}
-                <a href="{{ path('app_schedule', {kind: 'screens', id: screen.id}) }}" data-turbo-frame="_top" class="btn-secondary" title="{{ 'Schedule'|trans }}">
-                    {{ ui.icon('calendar') }} {{ 'Schedule'|trans }}{% if screen.scheduleRules|length %} ({{ screen.scheduleRules|length }}){% endif %}
-                </a>
-                {% endif %}
-                <a href="{{ path('app_player', {token: screen.deviceToken}) }}" target="_blank" rel="noopener noreferrer"
-                   title="{{ 'Preview in a new tab'|trans }}" class="btn-secondary" data-turbo="false">
-                    {{ ui.icon('external') }} {{ 'Preview'|trans }}
-                </a>
-                {% if is_granted('ROLE_ADMIN') %}
-                <form method="post" action="{{ path('app_screens_delete', {id: screen.id}) }}" data-turbo-frame="_top"
-                      data-turbo-confirm="{{ 'Remove %name%? The device will need to be paired again.'|trans({'%name%': screen.name}) }}">
-                    <input type="hidden" name="_token" value="{{ csrf_token('screen-' ~ screen.id) }}">
-                    <button title="{{ 'Remove screen'|trans }}" class="rounded-lg p-2 text-gray-400 hover:bg-red-50 hover:text-red-600">
-                        {{ ui.icon('trash') }}<span class="sr-only">{{ 'Remove %name%'|trans({'%name%': screen.name}) }}</span>
-                    </button>
-                </form>
-                {% endif %}
-            </div>
+            </article>
         {% else %}
-            <p class="text-gray-500">
+            <p class="col-span-full text-gray-600">
                 {% if is_granted('ROLE_ADMIN') %}
                     {{ 'No screens yet. Open /pair on a display, then enter its code above.'|trans }}
                 {% else %}

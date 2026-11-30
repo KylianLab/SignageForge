@@ -28,6 +28,12 @@ final class PlayerConfigBuilder
         $this->timezone = new \DateTimeZone('' !== $timezone ? $timezone : date_default_timezone_get());
     }
 
+    /** The time schedules are read with: the site's local time, not the server's. */
+    public function localNow(): \DateTimeImmutable
+    {
+        return $this->clock->now()->setTimezone($this->timezone);
+    }
+
     /**
      * What the player draws over the content. Only enabled widgets appear.
      *
@@ -68,8 +74,7 @@ final class PlayerConfigBuilder
             return ['paired' => false];
         }
 
-        // Schedules use the site's local time, not the server's.
-        $playlist = $screen->playlistAt($this->clock->now()->setTimezone($this->timezone));
+        $playlist = $screen->playlistAt($this->localNow());
 
         return [
             'paired' => true,

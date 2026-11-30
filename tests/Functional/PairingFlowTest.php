@@ -93,6 +93,7 @@ final class PairingFlowTest extends FunctionalTestCase
         $this->client->submit($crawler->selectButton('Add screen')->form(['code' => $code]));
 
         $crawler = $this->client->request('GET', '/dashboard');
+        $crawler = $this->client->click($crawler->selectLink('Settings')->link());
         $this->client->submit($crawler->filter('form[action$="/delete"]')->form());
         self::assertResponseStatusCodeSame(303);
 

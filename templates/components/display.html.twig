@@ -1,0 +1,35 @@
+{# A miniature display showing what a playlist starts with. #}
+{% macro display(playlist, portrait = false, off = false, note = null) %}
+    {% import 'components/icons.html.twig' as ui %}
+    {% set first = playlist and playlist.items|length ? playlist.items|first : null %}
+    <span class="display {{ portrait ? 'is-portrait' }} {{ off ? 'is-off' }}" aria-hidden="true">
+        {% if first and first.media.type.value == 'IMAGE' %}
+            <img src="{{ path('app_media_file', {id: first.media.id}) }}" alt="" loading="lazy">
+        {% elseif first %}
+            {{ ui.icon(first.media.type.value == 'VIDEO' ? 'video' : 'globe', 'h-7 w-7') }}
+        {% endif %}
+        {% if note %}<span class="display-note">{{ note }}</span>{% endif %}
+    </span>
+{% endmacro %}
+
+{# A small picture of one media item, for lists. #}
+{% macro thumb(media, class = 'h-9 w-16') %}
+    {% import 'components/icons.html.twig' as ui %}
+    <span class="flex shrink-0 items-center justify-center overflow-hidden rounded-sm bg-ink text-white/70 {{ class }}" aria-hidden="true">
+        {% if media.type.value == 'IMAGE' %}
+            <img src="{{ path('app_media_file', {id: media.id}) }}" alt="" loading="lazy" class="h-full w-full object-cover">
+        {% else %}
+            {{ ui.icon(media.type.value == 'VIDEO' ? 'video' : 'globe', 'h-4 w-4') }}
+        {% endif %}
+    </span>
+{% endmacro %}
+
+{# The first picture of a playlist, or an empty screen. #}
+{% macro thumb_playlist(playlist, class = 'h-12 w-20') %}
+    {% set first = playlist and playlist.items|length ? playlist.items|first : null %}
+    {% if first %}
+        {{ _self.thumb(first.media, class) }}
+    {% else %}
+        <span class="shrink-0 rounded-sm bg-ink {{ class }}" aria-hidden="true"></span>
+    {% endif %}
+{% endmacro %}
